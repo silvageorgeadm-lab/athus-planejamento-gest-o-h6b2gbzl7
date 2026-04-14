@@ -13,7 +13,7 @@ export function Positioning() {
           ref={ref}
           className={`max-w-5xl mx-auto text-center opacity-0 ${isVisible ? 'animate-fade-in-up' : ''}`}
         >
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
+          <h2 className="font-extrabold leading-tight tracking-tight font-semibold text-[2.24rem]">
             A Athus capacita instituições de saúde a{' '}
             <span className="text-black bg-white px-2 leading-normal">
               otimizar sua performance financeira
