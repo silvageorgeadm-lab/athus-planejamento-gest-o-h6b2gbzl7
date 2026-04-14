@@ -16,7 +16,7 @@ import {
 export const servicesData = [
   {
     id: 'gestao-financeira',
-    title: 'Gestão Financeira',
+    title: 'Gestão Financeira Robusta',
     icon: LineChart,
     shortDescription:
       'Implementação de sistemas de controle financeiro para maximizar a eficiência dos recursos.',
@@ -32,7 +32,7 @@ export const servicesData = [
   },
   {
     id: 'gestao-orcamentaria',
-    title: 'Gestão Orçamentária',
+    title: 'Planejamento Orçamentário Estratégico',
     icon: Table,
     shortDescription:
       'Orçamentos realistas e alinhados com os objetivos estratégicos da sua instituição.',
@@ -48,7 +48,7 @@ export const servicesData = [
   },
   {
     id: 'analise-de-custos',
-    title: 'Análise de Custos',
+    title: 'Análise Profunda de Custos',
     icon: Search,
     shortDescription:
       'Identificação de oportunidades de economia sem comprometer a qualidade do atendimento.',
@@ -64,7 +64,7 @@ export const servicesData = [
   },
   {
     id: 'planejamento-estrategico',
-    title: 'Planejamento Estratégico',
+    title: 'Planejamento Estratégico Financeiro',
     icon: Compass,
     shortDescription:
       'Alinhamento entre objetivos institucionais e capacidade de investimento a longo prazo.',
