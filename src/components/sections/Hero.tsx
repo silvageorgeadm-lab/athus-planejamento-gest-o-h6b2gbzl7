@@ -23,12 +23,12 @@ export function Hero() {
               <span>Alta Performance em Saúde</span>
             </div>
 
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-foreground mb-8 leading-[1.1]">
+            <h1 className="font-extrabold tracking-tight text-foreground mb-8 leading-[1.1] font-semibold text-[2.94rem]">
               Gestão Financeira Inteligente para <br className="hidden md:block" />
               <span className="text-primary relative inline-block">Instituições de Saúde</span>
             </h1>
 
-            <p className="text-xl md:text-2xl text-muted-foreground mb-12 max-w-3xl leading-relaxed font-medium">
+            <p className="text-muted-foreground mb-12 max-w-3xl leading-relaxed font-medium text-[1.24rem]">
               Reduza custos estrategicamente, aumente a previsibilidade e alcance resultados
               sustentáveis sem comprometer a qualidade assistencial.
             </p>
