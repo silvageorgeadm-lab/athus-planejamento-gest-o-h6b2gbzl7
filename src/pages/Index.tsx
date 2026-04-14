@@ -1,10 +1,19 @@
-/* Home Page - Replace this page layout, components, content, behavior with what you want and translate to the language of the user */
+import { Hero } from '@/components/sections/Hero'
+import { ServicesGrid } from '@/components/sections/ServicesGrid'
+import { WhyAthus } from '@/components/sections/WhyAthus'
+import { TargetAudience } from '@/components/sections/TargetAudience'
+import { Positioning } from '@/components/sections/Positioning'
+import { ContactForm } from '@/components/sections/ContactForm'
+
 const Index = () => {
   return (
-    <div className="container mx-auto py-8 px-4">
-      <h1 className="text-3xl font-bold mb-6">
-        This is a example page ready to be rewritten with your own content
-      </h1>
+    <div className="w-full overflow-hidden">
+      <Hero />
+      <Positioning />
+      <ServicesGrid />
+      <WhyAthus />
+      <TargetAudience />
+      <ContactForm />
     </div>
   )
 }
