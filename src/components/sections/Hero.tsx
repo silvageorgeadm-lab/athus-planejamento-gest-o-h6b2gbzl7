@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button'
 import { ArrowRight, Activity } from 'lucide-react'
 import { useScrollAnimation } from '@/hooks/use-scroll-animation'
+import athusLogoImg from '@/assets/logo-athus_branco-0a21f.jpeg'
 
 export function Hero() {
   const { ref, isVisible } = useScrollAnimation()
@@ -43,6 +44,14 @@ export function Hero() {
               </span>
             </h1>
 
+            <div className="flex justify-center mb-8 w-full max-w-md mx-auto">
+              <img
+                src={athusLogoImg}
+                alt="Athus Logo"
+                className="h-20 md:h-28 w-auto object-contain mix-blend-multiply"
+              />
+            </div>
+
             <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl leading-relaxed">
               Reduza custos estrategicamente, aumente a previsibilidade e alcance resultados
               sustentáveis sem comprometer a qualidade assistencial.
@@ -75,8 +84,8 @@ export function Hero() {
         >
           <div className="aspect-[16/9] md:aspect-[21/9] rounded-2xl overflow-hidden shadow-2xl relative border border-border/50">
             <img
-              src="https://img.usecurling.com/p/1200/600?q=modern%20corporate%20office%20glass&color=gray"
-              alt="Gestão corporativa e planejamento financeiro"
+              src="https://img.usecurling.com/p/1200/600?q=healthcare%20finance&color=gray"
+              alt="Gestão corporativa, financeira e saúde"
               className="object-cover w-full h-full"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>

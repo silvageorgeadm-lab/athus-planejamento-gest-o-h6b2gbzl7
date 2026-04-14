@@ -5,8 +5,8 @@ import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
 import { Input } from '@/components/ui/input'
 import { useToast } from '@/hooks/use-toast'
-import { AthusLogo } from '@/components/ui/athus-logo'
 import { servicesData } from '@/lib/data'
+import athusLogoImg from '@/assets/logo-athus_branco-0a21f.jpeg'
 
 export default function Layout() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -70,7 +70,11 @@ export default function Layout() {
       >
         <div className="container mx-auto px-4 flex items-center justify-between">
           <Link to="/" className="hover:opacity-80 transition-opacity">
-            <AthusLogo className="scale-75 origin-left md:scale-90" />
+            <img
+              src={athusLogoImg}
+              alt="Athus"
+              className="h-10 md:h-12 w-auto object-contain mix-blend-multiply"
+            />
           </Link>
 
           <nav className="hidden md:flex items-center space-x-8">
@@ -118,7 +122,11 @@ export default function Layout() {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
             <div className="space-y-4">
-              <AthusLogo variant="light" className="scale-90 origin-left mb-6" />
+              <img
+                src={athusLogoImg}
+                alt="Athus"
+                className="h-12 md:h-16 w-auto object-contain invert mb-6"
+              />
               <p className="text-gray-400 text-sm leading-relaxed">
                 Especialistas em transformar a gestão financeira de instituições de saúde,
                 garantindo previsibilidade, redução de custos e crescimento sustentável.
