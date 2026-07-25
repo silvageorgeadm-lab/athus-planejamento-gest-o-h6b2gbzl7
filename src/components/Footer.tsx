@@ -41,9 +41,9 @@ export function Footer() {
                 Athus Planejamento e Gestão de Resultados Ltda.
               </p>
               <p>CNPJ: 12.218.130/0001-84</p>
-              <p>Av. Portugal, 1148, Quadra L29, Setor Marista</p>
+              <p>Av. Portugal, Nº 1148, Sala C 2501, Setor Marista</p>
               <p>CEP 74150-030, Goiânia/GO</p>
-              <p>E-mail: privacidade@athuspgr.com.br</p>
+              <p>E-mail: contato@athuspgr.com.br</p>
             </div>
             <div className="flex space-x-4 pt-2">
               <a
