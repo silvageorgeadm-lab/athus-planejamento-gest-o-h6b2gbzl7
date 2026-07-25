@@ -3,9 +3,11 @@ import { Instagram, Linkedin, ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useToast } from '@/hooks/use-toast'
-import { servicesData } from '@/lib/data'
+import { pillarsData, servicesData } from '@/lib/data'
 import { useCookieConsent } from '@/components/CookieProvider'
 import athusLogoImg from '@/assets/logo-athus_branco-0a21f.jpeg'
+
+const customConsulting = servicesData.find((s) => s.id === 'consultoria-customizada')
 
 export function Footer() {
   const { toast } = useToast()
@@ -100,16 +102,26 @@ export function Footer() {
           <div>
             <h4 className="text-xl font-bold mb-6 tracking-wide">Nossos Serviços</h4>
             <ul className="space-y-4">
-              {servicesData.map((s) => (
-                <li key={s.id}>
+              {pillarsData.map((p) => (
+                <li key={p.id}>
                   <Link
-                    to={`/servicos/${s.id}`}
+                    to={`/solucoes/${p.id}`}
                     className="text-gray-400 hover:text-white font-medium transition-colors"
                   >
-                    {s.title}
+                    {p.title}
                   </Link>
                 </li>
               ))}
+              {customConsulting && (
+                <li>
+                  <Link
+                    to={`/servicos/${customConsulting.id}`}
+                    className="text-gray-400 hover:text-white font-medium transition-colors"
+                  >
+                    {customConsulting.title}
+                  </Link>
+                </li>
+              )}
             </ul>
             <h4 className="text-xl font-bold mb-4 mt-8 tracking-wide">Legal</h4>
             <ul className="space-y-3">

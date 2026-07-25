@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button'
-import { ArrowRight, Activity, TrendingUp, ShieldCheck } from 'lucide-react'
+import { ArrowRight, TrendingUp, ShieldCheck } from 'lucide-react'
 import { useScrollAnimation } from '@/hooks/use-scroll-animation'
 
 export function Hero() {
@@ -19,7 +19,8 @@ export function Hero() {
             className={`flex flex-col items-center opacity-0 ${isVisible ? 'animate-fade-in-up' : ''}`}
           >
             <h1 className="font-extrabold tracking-tight text-foreground mb-8 leading-[1.1] font-semibold text-[2.94rem]">
-              Gestão Financeira Inteligente para <br className="hidden md:block" />
+              Planejamento, Custos e Gestão Financeira para{' '}
+              <br className="hidden md:block" />
               <span className="text-primary relative inline-block">Instituições de Saúde</span>
             </h1>
 
@@ -28,7 +29,22 @@ export function Hero() {
               sustentáveis sem comprometer a qualidade assistencial.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto"></div>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+              <Button asChild size="lg" className="h-14 px-8 text-base font-bold rounded-md shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5 w-full sm:w-auto">
+                <a href="#contato">
+                  Falar com Especialista
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </a>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="h-14 px-8 text-base font-bold rounded-md w-full sm:w-auto"
+              >
+                <a href="#servicos">Conheça Nossas Frentes</a>
+              </Button>
+            </div>
 
             <div className="mt-12 flex flex-wrap justify-center items-center gap-8 md:gap-16 text-sm font-bold text-muted-foreground uppercase tracking-wider">
               <div className="flex items-center">
