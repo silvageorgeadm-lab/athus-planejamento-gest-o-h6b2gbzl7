@@ -75,7 +75,7 @@ export default function Layout() {
               size="lg"
               className="rounded-md font-bold shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5"
             >
-              <a href="#contato">Agendar Diagnóstico</a>
+              <a href="#contato">Fale Conosco</a>
             </Button>
           </div>
           <div className="md:hidden">
