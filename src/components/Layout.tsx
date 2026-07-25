@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input'
 import { useToast } from '@/hooks/use-toast'
 import { servicesData } from '@/lib/data'
 import athusLogoImg from '@/assets/logo-athus_branco-0a21f.jpeg'
+import { WhatsAppButton } from '@/components/WhatsAppButton'
 import {
   NavigationMenu,
   NavigationMenuItem,
@@ -170,6 +171,8 @@ export default function Layout() {
       <main className="flex-grow pt-[104px] md:pt-[120px]">
         <Outlet />
       </main>
+
+      <WhatsAppButton />
 
       <footer className="bg-black text-white pt-20 pb-10 border-t-8 border-primary">
         <div className="container mx-auto px-4">
