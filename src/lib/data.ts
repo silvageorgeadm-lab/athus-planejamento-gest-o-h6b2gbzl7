@@ -178,6 +178,65 @@ export function getPillarForService(serviceId: string) {
   return pillarsData.find((p) => p.serviceIds.includes(serviceId))
 }
 
+/* ------------------------------------------------------------------ *
+ * ATENÇÃO — CONTEÚDO PLACEHOLDER
+ * Os blocos abaixo (métricas, logos e depoimentos) foram criados com
+ * valores de exemplo apenas para estruturar o layout. SUBSTITUA por
+ * dados reais da Athus antes de publicar. Depoimentos e números de
+ * resultado não verificados não devem ir ao ar. Os componentes que
+ * consomem `clientLogos` e `testimonialsData` (LogoWall e Testimonials)
+ * não estão renderizados em `src/pages/Index.tsx` até haver dados reais.
+ * ------------------------------------------------------------------ */
+
+/** Faixa de métricas do Hero. Ajuste os números para os reais. */
+export const heroStats = [
+  { prefix: '+', value: '80', suffix: '', label: 'Instituições de saúde atendidas' },
+  { prefix: 'R$ ', value: '120', suffix: 'MI', label: 'Em custos revisados' },
+  { prefix: 'Até ', value: '18', suffix: '%', label: 'De redução em custo operacional' },
+  { prefix: '', value: '100', suffix: '%', label: 'Dedicados ao setor de saúde' },
+]
+
+/** Mural de prova social. Troque `name` pelos clientes reais (ou use logos em src/assets). */
+export const clientLogos = [
+  { name: 'Hospital Exemplo' },
+  { name: 'Clínica Modelo' },
+  { name: 'Laboratório Referência' },
+  { name: 'Instituto Cardio' },
+  { name: 'Centro Diagnóstico' },
+  { name: 'Rede Vida Saúde' },
+  { name: 'Clínica Oncológica' },
+  { name: 'Hospital Regional' },
+]
+
+/**
+ * Depoimentos — CONTEÚDO DE EXEMPLO.
+ * Substitua por depoimentos reais e autorizados por escrito pelo cliente
+ * antes de publicar. Remova a seção se ainda não houver material aprovado.
+ */
+export const testimonialsData = [
+  {
+    quote:
+      'Coloque aqui o depoimento real do cliente, descrevendo o problema que existia antes e o resultado obtido depois do projeto.',
+    name: '[Nome do cliente]',
+    role: '[Cargo]',
+    company: '[Instituição]',
+  },
+  {
+    quote:
+      'Um bom depoimento cita um número: prazo de fechamento reduzido, percentual de glosa recuperado ou economia obtida em uma linha de custo.',
+    name: '[Nome do cliente]',
+    role: '[Cargo]',
+    company: '[Instituição]',
+  },
+  {
+    quote:
+      'Peça autorização por escrito para usar nome, cargo e instituição. Sem autorização, use apenas o segmento e o porte.',
+    name: '[Nome do cliente]',
+    role: '[Cargo]',
+    company: '[Instituição]',
+  },
+]
+
 export const painPointsData = [
   {
     title: 'O caixa aperta mesmo com a agenda cheia',

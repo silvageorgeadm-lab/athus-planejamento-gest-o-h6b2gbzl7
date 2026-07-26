@@ -5,34 +5,35 @@ export function WhyAthus() {
   const { ref, isVisible } = useScrollAnimation()
 
   return (
-    <section id="diferenciais" className="py-28 bg-black text-white">
-      <div className="container mx-auto px-4 max-w-7xl">
-        <div className="flex flex-col lg:flex-row gap-16 lg:gap-24">
-          <div className="lg:w-1/3">
-            <h2 className="text-4xl md:text-5xl font-extrabold mb-8 tracking-tight leading-tight">
-              Por que escolher a Athus?
+    <section id="diferenciais" className="bg-ink py-24 text-white lg:py-32">
+      <div className="container mx-auto max-w-6xl px-4">
+        <div className="flex flex-col gap-16 lg:flex-row lg:gap-24">
+          <div className="lg:w-2/5">
+            <p className="kicker-on-dark mb-5">Por que a Athus</p>
+            <h2 className="text-display-sm text-white md:text-display">
+              Consultoria que <span className="text-peach">respira</span> o setor de saúde
             </h2>
-            <p className="text-gray-400 text-xl leading-relaxed mb-10 font-medium">
-              Não somos uma consultoria genérica. Respiramos o setor de saúde e compreendemos a
-              delicada balança entre rentabilidade e excelência clínica.
+            <p className="mt-6 text-lg leading-relaxed text-white/70">
+              Não somos uma consultoria genérica. Compreendemos a delicada balança entre
+              rentabilidade e excelência clínica — e trabalhamos dentro dela.
             </p>
-            <div className="h-2 w-24 bg-primary rounded-full"></div>
+            <div className="mt-10 h-1.5 w-24 rounded-full bg-primary" />
           </div>
 
-          <div ref={ref} className="lg:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16">
+          <div ref={ref} className="grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:w-3/5">
             {differentialsData.map((diff, index) => {
               const Icon = diff.icon
               return (
                 <div
-                  key={index}
-                  className={`opacity-0 group ${isVisible ? 'animate-fade-in-up' : ''}`}
-                  style={{ animationDelay: `${index * 150}ms` }}
+                  key={diff.title}
+                  className={`group opacity-0 ${isVisible ? 'animate-fade-in-up' : ''}`}
+                  style={{ animationDelay: `${index * 120}ms` }}
                 >
-                  <div className="mb-6 h-14 w-14 rounded-md bg-white/5 flex items-center justify-center border border-white/10 group-hover:border-primary/50 group-hover:bg-primary/10 transition-colors">
-                    <Icon className="h-7 w-7 text-primary" strokeWidth={2} />
+                  <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-white/5 text-peach transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-white">
+                    <Icon className="h-5 w-5" strokeWidth={1.75} />
                   </div>
-                  <h3 className="text-2xl font-bold mb-4">{diff.title}</h3>
-                  <p className="text-gray-400 text-lg leading-relaxed font-medium">
+                  <h3 className="text-xl leading-snug text-white">{diff.title}</h3>
+                  <p className="mt-4 text-base leading-relaxed text-white/60">
                     {diff.description}
                   </p>
                 </div>

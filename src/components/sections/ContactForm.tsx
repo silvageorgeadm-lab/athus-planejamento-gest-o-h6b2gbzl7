@@ -63,24 +63,25 @@ export function ContactForm() {
   }
 
   return (
-    <section id="contato" className="py-24 bg-gray-50 border-t border-border/50">
-      <div className="container mx-auto px-4 max-w-5xl">
+    <section id="contato" className="bg-secondary/40 py-24 lg:py-32">
+      <div className="container mx-auto max-w-6xl px-4">
         <div
           ref={ref}
           className={`grid grid-cols-1 lg:grid-cols-2 gap-16 items-center opacity-0 ${isVisible ? 'animate-fade-in-up' : ''}`}
         >
           <div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
+            <p className="kicker mb-4">Fale com a Athus</p>
+            <h2 className="text-display-sm md:text-display">
               Pronto para transformar seus resultados?
             </h2>
-            <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
+            <p className="mb-10 mt-6 text-lg leading-relaxed text-muted-foreground">
               Agende um diagnóstico gratuito com nossos especialistas e descubra onde estão as
               oportunidades ocultas na sua operação financeira.
             </p>
             <div className="space-y-6">
               <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm border border-border">
-                  <span className="text-xl font-bold text-primary">1</span>
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                  <span className="font-display text-lg font-semibold">1</span>
                 </div>
                 <div>
                   <h4 className="font-semibold text-foreground">Preencha o formulário</h4>
@@ -90,8 +91,8 @@ export function ContactForm() {
                 </div>
               </div>
               <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm border border-border">
-                  <span className="text-xl font-bold text-primary">2</span>
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                  <span className="font-display text-lg font-semibold">2</span>
                 </div>
                 <div>
                   <h4 className="font-semibold text-foreground">Análise Preliminar</h4>
@@ -101,8 +102,8 @@ export function ContactForm() {
                 </div>
               </div>
               <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm border border-border">
-                  <span className="text-xl font-bold text-primary">3</span>
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                  <span className="font-display text-lg font-semibold">3</span>
                 </div>
                 <div>
                   <h4 className="font-semibold text-foreground">Reunião de Diagnóstico</h4>
@@ -114,7 +115,7 @@ export function ContactForm() {
             </div>
           </div>
 
-          <div className="bg-white p-8 md:p-10 rounded-2xl shadow-xl border border-border/50">
+          <div className="rounded-panel border border-border bg-white p-8 shadow-elevation md:p-10">
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                 <FormField
@@ -203,8 +204,12 @@ export function ContactForm() {
                   )}
                 />
 
-                <Button type="submit" className="w-full h-12 text-base" disabled={isSubmitting}>
-                  {isSubmitting ? 'Enviando...' : 'Agendar Diagnóstico'}
+                <Button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="h-12 w-full rounded-full bg-primary text-base font-semibold text-white shadow-wine hover:bg-primary/90"
+                >
+                  {isSubmitting ? 'Enviando...' : 'Agendar diagnóstico'}
                 </Button>
               </form>
             </Form>

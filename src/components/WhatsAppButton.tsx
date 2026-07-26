@@ -24,12 +24,14 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Falar no WhatsApp"
-      className="fixed bottom-5 right-5 z-50 flex items-center justify-center h-14 w-14 rounded-full bg-[#25D366] shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300 group"
+      className="group fixed bottom-5 right-5 z-50 flex items-center gap-3 rounded-full bg-[#25D366] px-4 py-3 shadow-lg transition-all duration-300 hover:shadow-xl sm:px-5"
     >
-      <WhatsAppIcon className="h-8 w-8 text-white" />
-      <span className="absolute left-full ml-3 whitespace-nowrap rounded-md bg-black/80 px-3 py-1.5 text-sm font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-        Fale conosco
+      <span className="hidden text-left text-sm font-semibold leading-tight text-white sm:block">
+        Seja atendido
+        <br />
+        por WhatsApp
       </span>
+      <WhatsAppIcon className="h-7 w-7 shrink-0 text-white" />
     </a>
   )
 }

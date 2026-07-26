@@ -25,31 +25,33 @@ const PillarDetail = () => {
   return (
     <div className="w-full bg-background min-h-screen">
       {/* Pillar Header */}
-      <section className="bg-secondary/30 pt-16 pb-20 border-b border-border/50">
+      <section className="bg-background pb-4 pt-4">
         <div className="container mx-auto px-4">
           <Button
             asChild
             variant="ghost"
-            className="mb-8 -ml-4 text-muted-foreground hover:text-foreground"
+            className="mb-4 -ml-4 rounded-full text-muted-foreground hover:text-foreground"
           >
             <Link to="/#servicos">
               <ChevronLeft className="mr-2 h-4 w-4" />
-              Voltar para Soluções
+              Voltar para soluções
             </Link>
           </Button>
 
-          <div className="flex flex-col md:flex-row gap-8 items-start">
-            <div className="h-20 w-20 rounded-2xl bg-white shadow-sm border border-border flex items-center justify-center shrink-0 text-primary">
-              <Icon className="h-10 w-10" />
-            </div>
-            <div className="max-w-3xl animate-fade-in-up">
-              <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-medium text-primary mb-4 uppercase tracking-wider">
-                Frente de Atuação
+          <div className="panel-dark mesh-petrol shadow-panel px-6 py-14 sm:px-12 lg:px-16">
+            <div
+              className="wave-lines pointer-events-none absolute -left-20 top-0 h-full w-56 opacity-40"
+              aria-hidden="true"
+            />
+            <div className="relative flex flex-col items-start gap-8 md:flex-row">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-peach">
+                <Icon className="h-7 w-7" strokeWidth={1.75} />
               </div>
-              <h1 className="text-3xl md:text-5xl font-bold mb-6 text-foreground">
-                {pillar.title}
-              </h1>
-              <p className="text-xl text-muted-foreground leading-relaxed">{pillar.tagline}</p>
+              <div className="max-w-3xl animate-fade-in-up">
+                <p className="kicker-on-dark mb-4">Frente de atuação</p>
+                <h1 className="text-display-sm text-white md:text-display">{pillar.title}</h1>
+                <p className="mt-6 text-lg leading-relaxed text-white/70">{pillar.tagline}</p>
+              </div>
             </div>
           </div>
         </div>
@@ -61,28 +63,28 @@ const PillarDetail = () => {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
             <div className="lg:col-span-2 space-y-12">
               <div className="prose prose-lg max-w-none text-muted-foreground">
-                <h2 className="text-2xl font-bold text-foreground mb-4">Visão Geral</h2>
+                <h2 className="mb-4 text-2xl text-foreground">Visão geral</h2>
                 <p>{pillar.fullDescription}</p>
               </div>
 
               <div>
-                <h2 className="text-2xl font-bold text-foreground mb-6">Serviços Inclusos</h2>
+                <h2 className="mb-6 text-2xl text-foreground">Serviços inclusos</h2>
                 <div className="grid grid-cols-1 gap-4">
                   {pillarServices.map((service) => (
                     <Link
                       key={service.id}
                       to={`/servicos/${service.id}`}
-                      className="group flex items-center justify-between p-5 bg-white rounded-lg border border-border shadow-sm hover:border-primary hover:shadow-md transition-all"
+                      className="group flex items-center justify-between rounded-2xl border border-border bg-white p-5 transition hover:border-primary/40 hover:shadow-elevation"
                     >
                       <div>
-                        <h3 className="font-bold text-foreground group-hover:text-primary transition-colors">
+                        <h3 className="font-semibold text-foreground transition-colors group-hover:text-primary">
                           {service.title}
                         </h3>
-                        <p className="text-sm text-muted-foreground mt-1">
+                        <p className="mt-1 text-sm text-muted-foreground">
                           {service.shortDescription}
                         </p>
                       </div>
-                      <ArrowRight className="h-5 w-5 text-muted-foreground shrink-0 ml-4 transition-transform group-hover:translate-x-1 group-hover:text-primary" />
+                      <ArrowRight className="ml-4 h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary" />
                     </Link>
                   ))}
                 </div>
@@ -90,21 +92,24 @@ const PillarDetail = () => {
             </div>
 
             <div className="lg:col-span-1">
-              <div className="sticky top-32 bg-white rounded-2xl border border-border shadow-lg p-8">
-                <h3 className="text-xl font-bold mb-4">Deseja implementar esta solução?</h3>
+              <div className="sticky top-32 rounded-2xl border border-border bg-white p-8 shadow-elevation">
+                <h3 className="mb-4 text-xl leading-snug">Deseja implementar esta solução?</h3>
                 <p className="text-muted-foreground mb-6 text-sm">
                   Fale com um especialista e descubra como {pillar.title} pode ser aplicada à sua
                   realidade.
                 </p>
-                <Button asChild className="w-full h-12 text-base shadow-md">
-                  <a href="#contato">Falar com Consultor</a>
+                <Button
+                  asChild
+                  className="h-12 w-full rounded-full bg-primary text-base font-semibold text-white shadow-wine hover:bg-primary/90"
+                >
+                  <a href="#contato">Falar com consultor</a>
                 </Button>
 
                 <hr className="my-8 border-border" />
 
                 <div className="space-y-4">
-                  <h4 className="font-semibold text-sm text-foreground uppercase tracking-wider">
-                    Outras Soluções
+                  <h4 className="text-xs font-semibold uppercase tracking-kicker text-primary">
+                    Outras soluções
                   </h4>
                   <ul className="space-y-3">
                     {pillarsData

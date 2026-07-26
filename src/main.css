@@ -2,50 +2,70 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * ATHUS — Design system
+ * Base escura azul-petróleo + acento vinho.
+ * Tipografia: Epilogue (títulos em peso 500/600, entrelinha generosa).
+ */
+
 @layer base {
   :root {
+    /* Superfícies claras */
     --background: 0 0% 100%;
-    --foreground: 0 0% 9%;
+    --foreground: 196 30% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 9%;
+    --card-foreground: 196 30% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 9%;
-    --primary: 221 83% 53%; /* Corporate Blue */
-    --primary-foreground: 210 40% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 221 83% 53%;
-    --radius: 0.5rem;
+    --popover-foreground: 196 30% 12%;
+
+    /* Acento vinho — cor de marca principal */
+    --primary: 342 52% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Azul-petróleo — base escura */
+    --ink: 196 65% 8%;
+    --petrol: 195 63% 13%;
+    --petrol-600: 195 50% 20%;
+    --petrol-400: 194 32% 34%;
+
+    /* Neutros quentes */
+    --taupe: 8 9% 75%;
+    --peach: 15 62% 82%;
+
+    --secondary: 195 20% 96%;
+    --secondary-foreground: 196 30% 12%;
+    --muted: 195 20% 96%;
+    --muted-foreground: 196 12% 42%;
+    --accent: 342 52% 42%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 195 14% 90%;
+    --input: 195 14% 88%;
+    --ring: 342 52% 42%;
+    --radius: 0.75rem;
   }
 
   .dark {
-    --background: 0 0% 9%;
+    --background: 196 65% 8%;
     --foreground: 0 0% 98%;
-    --card: 0 0% 9%;
+    --card: 195 63% 13%;
     --card-foreground: 0 0% 98%;
-    --popover: 0 0% 9%;
+    --popover: 195 63% 13%;
     --popover-foreground: 0 0% 98%;
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
+    --primary: 342 58% 52%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 195 50% 20%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
+    --muted: 195 50% 20%;
+    --muted-foreground: 194 18% 70%;
+    --accent: 342 58% 52%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 40%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 212.7 26.8% 83.9%;
+    --border: 195 40% 22%;
+    --input: 195 40% 22%;
+    --ring: 342 58% 52%;
   }
 }
 
@@ -53,17 +73,83 @@
   * {
     @apply border-border;
   }
+
   body {
-    @apply bg-background text-foreground antialiased selection:bg-primary selection:text-white;
+    @apply bg-background text-foreground antialiased;
+    @apply selection:bg-primary selection:text-white;
+    font-feature-settings: 'ss01', 'cv01';
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-medium tracking-[-0.02em];
+    text-wrap: balance;
   }
 }
 
-.glass-header {
-  @apply bg-white/95 backdrop-blur-md border-b border-border/60;
+@layer components {
+  /* Kicker: rótulo em maiúsculas espaçadas acima dos títulos */
+  .kicker {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-primary;
+  }
+
+  .kicker-on-dark {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-peach;
+  }
+
+  /* Painel escuro de cantos muito arredondados, encaixado na página */
+  .panel-dark {
+    @apply relative overflow-hidden rounded-panel bg-petrol text-white;
+  }
+
+  /* Bordas suaves de vidro sobre fundo escuro */
+  .glass-card {
+    @apply rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-sm;
+  }
+
+  .glass-header {
+    @apply border-b border-border/60 bg-white/90 backdrop-blur-lg;
+  }
+
+  .glass-header-dark {
+    @apply border-b border-white/10 bg-ink/80 backdrop-blur-lg;
+  }
+
+  /* Divisória vertical usada na faixa de métricas */
+  .stat-divider {
+    @apply border-l border-white/15 pl-5;
+  }
 }
 
-.hover-lift {
-  @apply transition-all duration-300 hover:-translate-y-2 hover:shadow-xl;
+@layer utilities {
+  .hover-lift {
+    @apply transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl;
+  }
+
+  /* Malha de luz radial usada nos painéis escuros */
+  .mesh-petrol {
+    background-image:
+      radial-gradient(120% 90% at 12% 8%, hsl(var(--primary) / 0.32) 0%, transparent 55%),
+      radial-gradient(90% 80% at 92% 100%, hsl(var(--petrol-600) / 0.9) 0%, transparent 60%),
+      linear-gradient(160deg, hsl(var(--petrol)) 0%, hsl(var(--ink)) 100%);
+  }
+
+  /* Padrão de linhas finas — evoca o grafismo de ondas da referência */
+  .wave-lines {
+    background-image: repeating-linear-gradient(
+      115deg,
+      hsl(var(--primary) / 0.22) 0px,
+      hsl(var(--primary) / 0.22) 1px,
+      transparent 1px,
+      transparent 9px
+    );
+  }
+
+  .text-gradient-wine {
+    @apply bg-gradient-to-r from-primary to-peach bg-clip-text text-transparent;
+  }
 }
 
 .animate-fade-in-up {
@@ -73,10 +159,51 @@
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(28px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* Mural de logos em rolagem contínua */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 38s linear infinite;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  .animate-fade-in-up {
+    animation: none;
+    opacity: 1 !important;
   }
 }
