@@ -8,6 +8,7 @@ import Layout from './components/Layout'
 import Index from './pages/Index'
 import NotFound from './pages/NotFound'
 import ServiceDetail from './pages/ServiceDetail'
+import PillarDetail from './pages/PillarDetail'
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import CookiePolicy from './pages/CookiePolicy'
 import TermsOfUse from './pages/TermsOfUse'
@@ -26,6 +27,7 @@ const App = () => (
             <Route element={<Layout />}>
               <Route path="/" element={<Index />} />
               <Route path="/servicos/:slug" element={<ServiceDetail />} />
+              <Route path="/solucoes/:pillarId" element={<PillarDetail />} />
               <Route path="/politica-de-privacidade" element={<PrivacyPolicy />} />
               <Route path="/politica-de-cookies" element={<CookiePolicy />} />
               <Route path="/termos-de-uso" element={<TermsOfUse />} />

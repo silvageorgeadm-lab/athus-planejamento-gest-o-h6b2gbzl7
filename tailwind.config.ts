@@ -27,8 +27,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Inter var', 'SF Pro Display', 'system-ui', 'sans-serif'],
-        display: ['SF Pro Display', 'Inter var', 'system-ui', 'sans-serif'],
+        sans: ['Epilogue', 'Inter var', 'system-ui', 'sans-serif'],
+        display: ['Epilogue', 'Inter var', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: 'hsl(var(--border))',
@@ -81,11 +81,31 @@ export default {
           4: 'hsl(var(--chart-4))',
           5: 'hsl(var(--chart-5))',
         },
+        /* Base escura azul-petróleo */
+        ink: 'hsl(var(--ink))',
+        petrol: {
+          DEFAULT: 'hsl(var(--petrol))',
+          600: 'hsl(var(--petrol-600))',
+          400: 'hsl(var(--petrol-400))',
+        },
+        /* Neutros quentes */
+        taupe: 'hsl(var(--taupe))',
+        peach: 'hsl(var(--peach))',
       },
       borderRadius: {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
+        panel: '2rem',
+        'panel-lg': '2.5rem',
+      },
+      letterSpacing: {
+        kicker: '0.18em',
+      },
+      fontSize: {
+        'display-sm': ['2.25rem', { lineHeight: '1.15', letterSpacing: '-0.02em' }],
+        display: ['3rem', { lineHeight: '1.1', letterSpacing: '-0.025em' }],
+        'display-lg': ['3.75rem', { lineHeight: '1.05', letterSpacing: '-0.03em' }],
       },
       transitionProperty: {
         width: 'width',
@@ -94,6 +114,8 @@ export default {
       boxShadow: {
         subtle: '0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03)',
         elevation: '0 4px 20px rgba(0, 0, 0, 0.05)',
+        panel: '0 30px 80px -30px rgba(7, 26, 33, 0.55)',
+        wine: '0 12px 32px -12px hsl(var(--primary) / 0.55)',
       },
       transitionTimingFunction: {
         apple: 'cubic-bezier(0.42, 0, 0.58, 1)',

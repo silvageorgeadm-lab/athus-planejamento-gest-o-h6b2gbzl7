@@ -1,49 +1,43 @@
 import { personasData } from '@/lib/data'
 import { useScrollAnimation } from '@/hooks/use-scroll-animation'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
 export function TargetAudience() {
-  const { ref, isVisible } = useScrollAnimation(0.2)
+  const { ref, isVisible } = useScrollAnimation(0.15)
 
   return (
-    <section id="publico-alvo" className="py-28 bg-white">
+    <section id="publico-alvo" className="bg-background py-24 lg:py-32">
       <div className="container mx-auto px-4">
-        <div className="text-center max-w-4xl mx-auto mb-20">
-          <h2 className="text-4xl md:text-5xl font-extrabold mb-6 tracking-tight">
-            Desenvolvido para Líderes
-          </h2>
-          <p className="text-xl text-muted-foreground font-medium">
-            Entendemos as pressões e necessidades específicas de quem está no comando das
-            instituições de saúde.
+        <div className="mx-auto mb-16 max-w-3xl text-center">
+          <p className="kicker mb-4">Para quem é</p>
+          <h2 className="text-display-sm md:text-display">Desenvolvido para quem decide</h2>
+          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+            Entendemos as pressões específicas de quem está no comando de uma instituição de saúde —
+            e falamos a linguagem de cada função.
           </p>
         </div>
 
-        <div ref={ref} className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        <div ref={ref} className="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-3">
           {personasData.map((persona, index) => {
             const Icon = persona.icon
             return (
-              <Card
-                key={index}
-                className={`bg-white border border-border shadow-sm hover:-translate-y-2 hover:shadow-2xl hover:border-black transition-all duration-500 rounded-md opacity-0 ${
+              <article
+                key={persona.title}
+                className={`hover-lift group flex flex-col rounded-2xl border border-border bg-white p-8 opacity-0 ${
                   isVisible ? 'animate-fade-in-up' : ''
-                }`}
-                style={{ animationDelay: `${index * 150}ms` }}
+                } hover:border-primary/40`}
+                style={{ animationDelay: `${index * 120}ms` }}
               >
-                <CardHeader className="pt-10 px-8">
-                  <div className="h-16 w-16 rounded-md bg-black flex items-center justify-center mb-6">
-                    <Icon className="h-8 w-8 text-white" strokeWidth={2} />
-                  </div>
-                  <CardTitle className="text-2xl font-bold">{persona.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="px-8 pb-10">
-                  <div className="inline-block px-3 py-1 bg-secondary text-foreground text-xs font-bold uppercase tracking-wider rounded-sm mb-6">
-                    {persona.focus}
-                  </div>
-                  <p className="text-muted-foreground text-lg leading-relaxed font-medium">
-                    {persona.description}
-                  </p>
-                </CardContent>
-              </Card>
+                <div className="mb-7 flex h-12 w-12 items-center justify-center rounded-full bg-petrol text-white transition-colors group-hover:bg-primary">
+                  <Icon className="h-5 w-5" strokeWidth={1.75} />
+                </div>
+                <h3 className="text-xl leading-snug">{persona.title}</h3>
+                <p className="mt-4 inline-flex w-max rounded-full bg-secondary px-3 py-1 text-xs font-semibold uppercase tracking-kicker text-petrol">
+                  {persona.focus}
+                </p>
+                <p className="mt-5 text-base leading-relaxed text-muted-foreground">
+                  {persona.description}
+                </p>
+              </article>
             )
           })}
         </div>

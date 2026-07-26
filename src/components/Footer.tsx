@@ -3,9 +3,11 @@ import { Instagram, Linkedin, ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useToast } from '@/hooks/use-toast'
-import { servicesData } from '@/lib/data'
+import { pillarsData, servicesData } from '@/lib/data'
 import { useCookieConsent } from '@/components/CookieProvider'
 import athusLogoImg from '@/assets/logo-athus_branco-0a21f.jpeg'
+
+const customConsulting = servicesData.find((s) => s.id === 'consultoria-customizada')
 
 export function Footer() {
   const { toast } = useToast()
@@ -23,21 +25,21 @@ export function Footer() {
   }
 
   return (
-    <footer className="bg-black text-white pt-20 pb-10 border-t-8 border-primary">
+    <footer className="border-t-4 border-primary bg-ink pb-10 pt-20 text-white">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           <div className="space-y-4">
             <img
               src={athusLogoImg}
               alt="Athus"
-              className="h-16 md:h-20 w-auto object-contain invert"
+              className="h-14 w-auto object-contain invert md:h-16"
             />
-            <p className="text-gray-400 text-sm leading-relaxed font-medium">
+            <p className="text-sm leading-relaxed text-white/60">
               Especialistas em transformar a gestão financeira de instituições de saúde, garantindo
               previsibilidade, redução de custos e crescimento sustentável.
             </p>
-            <div className="text-gray-400 text-xs space-y-1">
-              <p className="font-semibold text-white">
+            <div className="space-y-1 text-xs text-white/50">
+              <p className="font-semibold text-white/90">
                 Athus Planejamento e Gestão de Resultados Ltda.
               </p>
               <p>CNPJ: 12.218.130/0001-84</p>
@@ -48,33 +50,32 @@ export function Footer() {
             <div className="flex space-x-4 pt-2">
               <a
                 href="#"
-                className="h-10 w-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-primary transition-colors"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition-colors hover:border-primary hover:bg-primary"
               >
-                <Linkedin className="h-5 w-5" />
+                <Linkedin className="h-4 w-4" />
               </a>
               <a
                 href="#"
-                className="h-10 w-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-primary transition-colors"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition-colors hover:border-primary hover:bg-primary"
               >
-                <Instagram className="h-5 w-5" />
+                <Instagram className="h-4 w-4" />
               </a>
             </div>
           </div>
           <div>
-            <h4 className="text-xl font-bold mb-6 tracking-wide">Links Rápidos</h4>
+            <h4 className="mb-6 text-xs font-semibold uppercase tracking-kicker text-peach">
+              Links Rápidos
+            </h4>
             <ul className="space-y-4">
               <li>
-                <Link
-                  to="/"
-                  className="text-gray-400 hover:text-white font-medium transition-colors"
-                >
+                <Link to="/" className="text-sm text-white/60 transition-colors hover:text-white">
                   Início
                 </Link>
               </li>
               <li>
                 <a
                   href={isHome ? '#diferenciais' : '/#diferenciais'}
-                  className="text-gray-400 hover:text-white font-medium transition-colors"
+                  className="text-sm text-white/60 transition-colors hover:text-white"
                 >
                   Nossos Diferenciais
                 </a>
@@ -82,7 +83,7 @@ export function Footer() {
               <li>
                 <a
                   href={isHome ? '#publico-alvo' : '/#publico-alvo'}
-                  className="text-gray-400 hover:text-white font-medium transition-colors"
+                  className="text-sm text-white/60 transition-colors hover:text-white"
                 >
                   Para Quem É
                 </a>
@@ -90,7 +91,7 @@ export function Footer() {
               <li>
                 <a
                   href="#contato"
-                  className="text-gray-400 hover:text-white font-medium transition-colors"
+                  className="text-sm text-white/60 transition-colors hover:text-white"
                 >
                   Fale Conosco
                 </a>
@@ -98,25 +99,39 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="text-xl font-bold mb-6 tracking-wide">Nossos Serviços</h4>
+            <h4 className="mb-6 text-xs font-semibold uppercase tracking-kicker text-peach">
+              Nossos Serviços
+            </h4>
             <ul className="space-y-4">
-              {servicesData.map((s) => (
-                <li key={s.id}>
+              {pillarsData.map((p) => (
+                <li key={p.id}>
                   <Link
-                    to={`/servicos/${s.id}`}
-                    className="text-gray-400 hover:text-white font-medium transition-colors"
+                    to={`/solucoes/${p.id}`}
+                    className="text-sm text-white/60 transition-colors hover:text-white"
                   >
-                    {s.title}
+                    {p.title}
                   </Link>
                 </li>
               ))}
+              {customConsulting && (
+                <li>
+                  <Link
+                    to={`/servicos/${customConsulting.id}`}
+                    className="text-sm text-white/60 transition-colors hover:text-white"
+                  >
+                    {customConsulting.title}
+                  </Link>
+                </li>
+              )}
             </ul>
-            <h4 className="text-xl font-bold mb-4 mt-8 tracking-wide">Legal</h4>
+            <h4 className="mb-4 mt-10 text-xs font-semibold uppercase tracking-kicker text-peach">
+              Legal
+            </h4>
             <ul className="space-y-3">
               <li>
                 <Link
                   to="/politica-de-privacidade"
-                  className="text-gray-400 hover:text-white font-medium transition-colors"
+                  className="text-sm text-white/60 transition-colors hover:text-white"
                 >
                   Política de Privacidade
                 </Link>
@@ -124,7 +139,7 @@ export function Footer() {
               <li>
                 <Link
                   to="/politica-de-cookies"
-                  className="text-gray-400 hover:text-white font-medium transition-colors"
+                  className="text-sm text-white/60 transition-colors hover:text-white"
                 >
                   Política de Cookies
                 </Link>
@@ -132,7 +147,7 @@ export function Footer() {
               <li>
                 <Link
                   to="/termos-de-uso"
-                  className="text-gray-400 hover:text-white font-medium transition-colors"
+                  className="text-sm text-white/60 transition-colors hover:text-white"
                 >
                   Termos de Uso
                 </Link>
@@ -140,7 +155,7 @@ export function Footer() {
               <li>
                 <button
                   onClick={openPreferences}
-                  className="text-gray-400 hover:text-white font-medium transition-colors text-left"
+                  className="text-left text-sm text-white/60 transition-colors hover:text-white"
                 >
                   Preferências de Cookies
                 </button>
@@ -148,8 +163,10 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="text-xl font-bold mb-6 tracking-wide">Receba Conteúdo</h4>
-            <p className="text-gray-400 text-sm mb-6 font-medium">
+            <h4 className="mb-6 text-xs font-semibold uppercase tracking-kicker text-peach">
+              Receba Conteúdo
+            </h4>
+            <p className="mb-6 text-sm leading-relaxed text-white/60">
               Inscreva-se para receber insights de alto nível sobre gestão em saúde.
             </p>
             <form onSubmit={handleSubmit} className="space-y-3">
@@ -157,16 +174,16 @@ export function Footer() {
                 type="email"
                 placeholder="Seu melhor e-mail"
                 required
-                className="bg-white/5 border-white/10 text-white placeholder:text-gray-500 h-12 rounded-md focus-visible:ring-primary focus-visible:border-primary"
+                className="h-12 rounded-full border-white/15 bg-white/5 px-5 text-white placeholder:text-white/40 focus-visible:border-peach focus-visible:ring-peach"
               />
               <Button
                 type="submit"
-                className="w-full h-12 rounded-md font-bold text-white bg-primary hover:bg-primary/90 flex items-center justify-center group"
+                className="group flex h-12 w-full items-center justify-center rounded-full bg-primary font-semibold text-white shadow-wine hover:bg-primary/90"
               >
                 <span>Inscrever agora</span>
                 <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
               </Button>
-              <p className="text-xs text-gray-500 leading-relaxed">
+              <p className="text-xs leading-relaxed text-white/40">
                 Ao inscrever-se, você concorda com nossa{' '}
                 <Link to="/politica-de-privacidade" className="underline hover:text-white">
                   Política de Privacidade
@@ -176,7 +193,7 @@ export function Footer() {
             </form>
           </div>
         </div>
-        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm font-medium text-gray-500">
+        <div className="flex flex-col items-center justify-between border-t border-white/10 pt-8 text-sm text-white/40 md:flex-row">
           <p>
             © {new Date().getFullYear()} Athus Planejamento e Gestão de Resultados. Todos os
             direitos reservados.
