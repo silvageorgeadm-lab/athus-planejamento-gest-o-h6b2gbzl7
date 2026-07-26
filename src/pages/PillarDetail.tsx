@@ -100,7 +100,7 @@ const PillarDetail = () => {
                 </p>
                 <Button
                   asChild
-                  className="h-12 w-full rounded-full bg-primary text-base font-semibold text-white shadow-wine hover:bg-primary/90"
+                  className="h-12 w-full rounded-full bg-primary text-base font-semibold text-white shadow-navy hover:bg-primary/90"
                 >
                   <a href="#contato">Falar com consultor</a>
                 </Button>

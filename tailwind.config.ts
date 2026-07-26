@@ -115,7 +115,7 @@ export default {
         subtle: '0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03)',
         elevation: '0 4px 20px rgba(0, 0, 0, 0.05)',
         panel: '0 30px 80px -30px rgba(7, 26, 33, 0.55)',
-        wine: '0 12px 32px -12px hsl(var(--primary) / 0.55)',
+        navy: '0 12px 32px -12px hsl(var(--primary) / 0.55)',
       },
       transitionTimingFunction: {
         apple: 'cubic-bezier(0.42, 0, 0.58, 1)',

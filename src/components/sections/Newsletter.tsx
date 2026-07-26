@@ -50,7 +50,7 @@ export function Newsletter() {
                 />
                 <Button
                   type="submit"
-                  className="group h-12 shrink-0 rounded-full bg-primary px-7 font-semibold text-white shadow-wine hover:bg-primary/90"
+                  className="group h-12 shrink-0 rounded-full bg-primary px-7 font-semibold text-white shadow-navy hover:bg-primary/90"
                 >
                   Assinar
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />

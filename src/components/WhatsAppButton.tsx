@@ -24,7 +24,7 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Falar no WhatsApp"
-      className="group fixed bottom-5 right-5 z-50 flex items-center gap-3 rounded-full bg-[#25D366] px-4 py-3 shadow-lg transition-all duration-300 hover:shadow-xl sm:px-5"
+      className="group fixed bottom-5 right-5 z-50 flex items-center gap-3 rounded-full bg-primary px-4 py-3 shadow-navy transition-all duration-300 hover:bg-primary/90 hover:shadow-xl sm:px-5"
     >
       <span className="hidden text-left text-sm font-semibold leading-tight text-white sm:block">
         Seja atendido

@@ -178,7 +178,7 @@ export function Footer() {
               />
               <Button
                 type="submit"
-                className="group flex h-12 w-full items-center justify-center rounded-full bg-primary font-semibold text-white shadow-wine hover:bg-primary/90"
+                className="group flex h-12 w-full items-center justify-center rounded-full bg-primary font-semibold text-white shadow-navy hover:bg-primary/90"
               >
                 <span>Inscrever agora</span>
                 <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />

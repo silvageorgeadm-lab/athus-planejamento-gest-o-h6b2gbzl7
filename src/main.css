@@ -19,7 +19,7 @@
     --popover-foreground: 196 30% 12%;
 
     /* Acento vinho — cor de marca principal */
-    --primary: 342 52% 42%;
+    --primary: 213 62% 26%;
     --primary-foreground: 0 0% 100%;
 
     /* Azul-petróleo — base escura */
@@ -36,13 +36,13 @@
     --secondary-foreground: 196 30% 12%;
     --muted: 195 20% 96%;
     --muted-foreground: 196 12% 42%;
-    --accent: 342 52% 42%;
+    --accent: 213 62% 26%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 100%;
     --border: 195 14% 90%;
     --input: 195 14% 88%;
-    --ring: 342 52% 42%;
+    --ring: 213 62% 26%;
     --radius: 0.75rem;
   }
 
@@ -53,19 +53,19 @@
     --card-foreground: 0 0% 98%;
     --popover: 195 63% 13%;
     --popover-foreground: 0 0% 98%;
-    --primary: 342 58% 52%;
+    --primary: 213 55% 45%;
     --primary-foreground: 0 0% 100%;
     --secondary: 195 50% 20%;
     --secondary-foreground: 0 0% 98%;
     --muted: 195 50% 20%;
     --muted-foreground: 194 18% 70%;
-    --accent: 342 58% 52%;
+    --accent: 213 55% 45%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 62% 40%;
     --destructive-foreground: 0 0% 98%;
     --border: 195 40% 22%;
     --input: 195 40% 22%;
-    --ring: 342 58% 52%;
+    --ring: 213 55% 45%;
   }
 }
 
@@ -147,7 +147,7 @@
     );
   }
 
-  .text-gradient-wine {
+  .text-gradient-navy {
     @apply bg-gradient-to-r from-primary to-peach bg-clip-text text-transparent;
   }
 }

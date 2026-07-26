@@ -112,7 +112,7 @@ export default function Layout() {
             </Button>
             <Button
               asChild
-              className="h-11 rounded-full bg-primary px-6 text-sm font-semibold text-white shadow-wine transition-all hover:bg-primary/90"
+              className="h-11 rounded-full bg-primary px-6 text-sm font-semibold text-white shadow-navy transition-all hover:bg-primary/90"
             >
               <a href="#contato">Fale conosco</a>
             </Button>
@@ -164,7 +164,7 @@ export default function Layout() {
                     <Button
                       asChild
                       size="lg"
-                      className="h-12 w-full rounded-full bg-primary font-semibold text-white shadow-wine hover:bg-primary/90"
+                      className="h-12 w-full rounded-full bg-primary font-semibold text-white shadow-navy hover:bg-primary/90"
                     >
                       <a href="#contato" onClick={() => setIsSheetOpen(false)}>
                         Agendar diagnóstico
