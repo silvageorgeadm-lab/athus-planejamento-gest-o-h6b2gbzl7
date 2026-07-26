@@ -2,7 +2,13 @@ import { Link, Outlet, useLocation } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import { Menu } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components/ui/sheet'
 import { Footer } from '@/components/Footer'
 import { CookieBanner } from '@/components/CookieBanner'
 import { SocialRail } from '@/components/SocialRail'
@@ -119,6 +125,10 @@ export default function Layout() {
                 </Button>
               </SheetTrigger>
               <SheetContent side="right" className="flex flex-col pt-12">
+                <SheetTitle className="sr-only">Menu de navegação</SheetTitle>
+                <SheetDescription className="sr-only">
+                  Links de navegação principal da Athus
+                </SheetDescription>
                 <nav className="flex flex-col mt-8">
                   {navLinks.map((link) => (
                     <Link
