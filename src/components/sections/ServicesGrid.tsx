@@ -12,7 +12,7 @@ export function ServicesGrid() {
     <section id="servicos" className="bg-secondary/40 py-24 lg:py-32">
       <div className="container mx-auto px-4">
         <div className="mx-auto mb-16 max-w-3xl text-center">
-          <p className="kicker mb-4">Nossas frentes</p>
+          <p className="kicker mb-4">Nossas SOLUÇÕES</p>
           <h2 className="text-display-sm md:text-display">
             Três frentes para os desafios da sua instituição
           </h2>

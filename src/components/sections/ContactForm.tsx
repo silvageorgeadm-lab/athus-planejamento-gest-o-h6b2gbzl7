@@ -75,8 +75,8 @@ export function ContactForm() {
               Pronto para transformar seus resultados?
             </h2>
             <p className="mb-10 mt-6 text-lg leading-relaxed text-muted-foreground">
-              Agende um diagnóstico gratuito com nossos especialistas e descubra onde estão as
-              oportunidades ocultas na sua operação financeira.
+              Fale com um de nossos especialistas e descubra onde estão as oportunidades ocultas na
+              sua instituição.
             </p>
             <div className="space-y-6">
               <div className="flex items-center space-x-4">
