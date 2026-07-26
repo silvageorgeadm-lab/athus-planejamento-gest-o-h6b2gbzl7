@@ -9,7 +9,10 @@ export function LogoWall() {
   const track = [...clientLogos, ...clientLogos]
 
   return (
-    <section aria-label="Instituições atendidas" className="border-b border-border bg-background py-10">
+    <section
+      aria-label="Instituições atendidas"
+      className="border-b border-border bg-background py-10"
+    >
       <div className="marquee-mask overflow-hidden">
         <ul className="animate-marquee flex w-max items-center gap-14 px-6">
           {track.map((logo, index) => (

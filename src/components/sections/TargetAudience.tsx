@@ -31,7 +31,7 @@ export function TargetAudience() {
                   <Icon className="h-5 w-5" strokeWidth={1.75} />
                 </div>
                 <h3 className="text-xl leading-snug">{persona.title}</h3>
-                <p className="mt-4 inline-flex w-max rounded-full bg-secondary px-3 py-1 text-xs font-semibold uppercase tracking-kicker text-petrol">
+                <p className="mt-4 inline-flex max-w-full break-words text-center rounded-full bg-secondary px-3 py-1 text-xs font-semibold uppercase tracking-kicker text-petrol">
                   {persona.focus}
                 </p>
                 <p className="mt-5 text-base leading-relaxed text-muted-foreground">

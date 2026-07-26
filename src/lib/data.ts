@@ -271,8 +271,7 @@ export const faqData = [
       'Atendemos instituições de saúde de diferentes portes — hospitais, clínicas e laboratórios — adaptando a profundidade do projeto à realidade e à capacidade de investimento de cada uma.',
   },
   {
-    question:
-      'Preciso contratar as 3 frentes (planejamento, custos e financeiro) ao mesmo tempo?',
+    question: 'Preciso contratar as 3 frentes (planejamento, custos e financeiro) ao mesmo tempo?',
     answer:
       'Não. Cada frente pode ser contratada separadamente, de acordo com a dor mais urgente da sua instituição no momento. Muitos clientes começam por uma frente e expandem para as demais depois de ver resultado.',
   },

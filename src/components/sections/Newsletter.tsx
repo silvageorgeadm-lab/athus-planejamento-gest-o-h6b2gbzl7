@@ -20,7 +20,10 @@ export function Newsletter() {
     <section className="bg-background pb-24 lg:pb-32">
       <div className="container mx-auto px-4">
         <div className="panel-dark mesh-petrol shadow-panel px-6 py-14 sm:px-12 lg:px-16">
-          <div className="wave-lines pointer-events-none absolute -right-20 top-0 h-full w-64 opacity-40" aria-hidden="true" />
+          <div
+            className="wave-lines pointer-events-none absolute -right-20 top-0 h-full w-64 opacity-40"
+            aria-hidden="true"
+          />
           <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
             <div>
               <p className="kicker-on-dark mb-4 flex items-center gap-2">

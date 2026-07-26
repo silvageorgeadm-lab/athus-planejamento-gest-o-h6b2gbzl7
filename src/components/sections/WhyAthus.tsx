@@ -33,9 +33,7 @@ export function WhyAthus() {
                     <Icon className="h-5 w-5" strokeWidth={1.75} />
                   </div>
                   <h3 className="text-xl leading-snug text-white">{diff.title}</h3>
-                  <p className="mt-4 text-base leading-relaxed text-white/60">
-                    {diff.description}
-                  </p>
+                  <p className="mt-4 text-base leading-relaxed text-white/60">{diff.description}</p>
                 </div>
               )
             })}
