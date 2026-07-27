@@ -15,8 +15,54 @@ import { heroStats } from '@/lib/data'
 
 /** Composição gráfica em arcos com visual de saúde, métricas e profundidade. */
 function ArchGraphic() {
-  return
-  null
+  return (
+    <div className="relative w-full max-w-md lg:max-w-none">
+      <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-primary/30 to-peach/30 blur-xl opacity-70" />
+      <div className="relative rounded-3xl border border-white/15 bg-white/10 p-6 backdrop-blur-md shadow-2xl space-y-6">
+        <div className="flex items-center justify-between border-b border-white/10 pb-4">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white shadow-md">
+              <Activity className="h-5 w-5" />
+            </div>
+            <div>
+              <h3 className="text-sm font-bold text-white">Indicadores de Saúde</h3>
+              <p className="text-xs text-white/60">Gestão e DRE Hospitalar</p>
+            </div>
+          </div>
+          <span className="inline-flex items-center rounded-full bg-emerald-500/20 px-2.5 py-1 text-xs font-medium text-emerald-400 border border-emerald-500/30">
+            <TrendingUp className="mr-1 h-3 w-3" /> +18.4% Margem
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5">
+            <div className="flex items-center gap-2 text-xs text-white/70 mb-1">
+              <LineChart className="h-3.5 w-3.5 text-peach" />
+              <span>Glosas Evitadas</span>
+            </div>
+            <p className="text-lg font-bold text-white">R$ 420 mil/mês</p>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5">
+            <div className="flex items-center gap-2 text-xs text-white/70 mb-1">
+              <ShieldCheck className="h-3.5 w-3.5 text-primary" />
+              <span>Conformidade</span>
+            </div>
+            <p className="text-lg font-bold text-white">99.8% ONA</p>
+          </div>
+        </div>
+
+        <div className="rounded-2xl bg-gradient-to-r from-primary/30 to-petrol-800/50 p-4 border border-white/10 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <Building2 className="h-5 w-5 text-peach" />
+            <div>
+              <p className="text-xs font-semibold text-white">Previsibilidade Financeira</p>
+              <p className="text-[11px] text-white/70">DRE por centro de custo & paciente</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
 }
 
 export function Hero() {
@@ -57,7 +103,7 @@ export function Hero() {
 
             <h1 className="text-display-sm font-display font-extrabold leading-[1.12] text-white md:text-display lg:text-display-lg">
               Planejamento, Custos e Gestão Financeira Inteligente para{' '}
-              <span className="text-primary underline decoration-peach/40 decoration-wavy underline-offset-8">
+              <span className="decoration-peach/40 decoration-wavy underline-offset-8 text-[#1ba2ee] no-underline">
                 Instituições de Saúde
               </span>
             </h1>
@@ -120,7 +166,12 @@ export function Hero() {
                 idx: number,
               ) => (
                 <div key={idx} className="flex flex-col">
-                  Conheça Nossas Soluções
+                  <span className="text-2xl font-extrabold text-peach md:text-3xl lg:text-4xl font-display">
+                    {stat.value || stat.stat}
+                  </span>
+                  <span className="mt-1 text-xs text-white/70 sm:text-sm font-medium">
+                    {stat.label || stat.description}
+                  </span>
                 </div>
               ),
             )}

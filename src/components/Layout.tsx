@@ -14,7 +14,8 @@ import { CookieBanner } from '@/components/CookieBanner'
 import { SocialRail } from '@/components/SocialRail'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { pillarsData } from '@/lib/data'
-import athusLogoImg from '@/assets/logo-athus_branco-0a21f.jpeg'
+import athusLogoWhite from '@/assets/athus-logo-branco-37c2c.svg'
+import athusLogoBlack from '@/assets/athus-logo-preto-cdcd4.svg'
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -52,9 +53,9 @@ export default function Layout() {
         <div className="container mx-auto px-4 flex items-center justify-between">
           <Link to="/" className="hover:opacity-80 transition-opacity shrink-0">
             <img
-              src={athusLogoImg}
-              alt="Athus"
-              className="h-14 w-auto object-contain mix-blend-multiply md:h-16"
+              src={athusLogoBlack}
+              alt="Athus - Planejamento e Gestão de Resultados"
+              className="h-12 w-auto object-contain md:h-14"
             />
           </Link>
           <nav className="hidden md:flex items-center">
@@ -129,7 +130,12 @@ export default function Layout() {
                 <SheetDescription className="sr-only">
                   Links de navegação principal da Athus
                 </SheetDescription>
-                <nav className="flex flex-col mt-8">
+                <div className="pb-4 border-b border-border">
+                  <Link to="/" onClick={() => setIsSheetOpen(false)}>
+                    <img src={athusLogoBlack} alt="Athus" className="h-10 w-auto object-contain" />
+                  </Link>
+                </div>
+                <nav className="flex flex-col mt-4">
                   {navLinks.map((link) => (
                     <Link
                       key={link.label}

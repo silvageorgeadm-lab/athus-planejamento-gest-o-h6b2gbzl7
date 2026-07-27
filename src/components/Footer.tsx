@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input'
 import { useToast } from '@/hooks/use-toast'
 import { pillarsData, servicesData } from '@/lib/data'
 import { useCookieConsent } from '@/components/CookieProvider'
-import athusLogoImg from '@/assets/logo-athus_branco-0a21f.jpeg'
+import athusLogoWhite from '@/assets/athus-logo-branco-37c2c.svg'
 
 const customConsulting = servicesData.find((s) => s.id === 'consultoria-customizada')
 
@@ -30,9 +30,9 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           <div className="space-y-4">
             <img
-              src={athusLogoImg}
-              alt="Athus"
-              className="h-14 w-auto object-contain invert md:h-16"
+              src={athusLogoWhite}
+              alt="Athus - Planejamento e Gestão de Resultados"
+              className="h-12 w-auto object-contain md:h-14"
             />
             <p className="text-sm leading-relaxed text-white/60">
               Especialistas em transformar a gestão financeira de instituições de saúde, garantindo
