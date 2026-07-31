@@ -5,6 +5,8 @@ import { Input } from '@/components/ui/input'
 import { useToast } from '@/hooks/use-toast'
 import { pillarsData, servicesData } from '@/lib/data'
 import { useCookieConsent } from '@/components/CookieProvider'
+import { subscribe } from '@/services/subscribers'
+import { extractFieldErrors, getErrorMessage } from '@/lib/pocketbase/errors'
 import athusLogoWhite from '@/assets/athus-logo-branco-37c2c.svg'
 
 const customConsulting = servicesData.find((s) => s.id === 'consultoria-customizada')
@@ -15,13 +17,27 @@ export function Footer() {
   const location = useLocation()
   const isHome = location.pathname === '/'
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    toast({
-      title: 'Inscrição realizada!',
-      description: 'Você passará a receber nossos conteúdos exclusivos.',
-    })
-    ;(e.target as HTMLFormElement).reset()
+    const form = e.target as HTMLFormElement
+    const emailInput = form.querySelector('input[name="email"]') as HTMLInputElement
+    const email = emailInput?.value
+    if (!email) return
+    try {
+      await subscribe(email)
+      toast({
+        title: 'Inscrição realizada!',
+        description: 'Você passará a receber nossos conteúdos exclusivos.',
+      })
+      form.reset()
+    } catch (err) {
+      const fe = extractFieldErrors(err)
+      toast({
+        title: 'Erro',
+        description: fe.email ? 'E-mail já cadastrado.' : getErrorMessage(err),
+        variant: 'destructive',
+      })
+    }
   }
 
   return (
@@ -172,6 +188,7 @@ export function Footer() {
             <form onSubmit={handleSubmit} className="space-y-3">
               <Input
                 type="email"
+                name="email"
                 placeholder="Seu melhor e-mail"
                 required
                 className="h-12 rounded-full border-white/15 bg-white/5 px-5 text-white placeholder:text-white/40 focus-visible:border-peach focus-visible:ring-peach"

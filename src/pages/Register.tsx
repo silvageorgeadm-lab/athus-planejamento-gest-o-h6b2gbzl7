@@ -58,8 +58,8 @@ export default function Register() {
     },
   })
 
-  const onSubmit = (data: FormValues) => {
-    const result = register({
+  const onSubmit = async (data: FormValues) => {
+    const result = await register({
       name: data.name,
       email: data.email,
       password: data.password,
@@ -69,7 +69,15 @@ export default function Register() {
       toast({ title: 'Cadastro realizado!', description: 'Bem-vindo à Athus.' })
       navigate('/painel')
     } else {
-      toast({ title: 'Erro', description: result.message, variant: 'destructive' })
+      const fe = result.fieldErrors || {}
+      const keys = Object.keys(fe)
+      if (keys.length > 0) {
+        keys.forEach((field) => {
+          form.setError(field as keyof FormValues, { message: fe[field] })
+        })
+      } else {
+        toast({ title: 'Erro', description: result.message, variant: 'destructive' })
+      }
     }
   }
 
@@ -187,8 +195,8 @@ export default function Register() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="w-full h-12">
-                Cadastrar
+              <Button type="submit" className="w-full h-12" disabled={form.formState.isSubmitting}>
+                {form.formState.isSubmitting ? 'Cadastrando...' : 'Cadastrar'}
               </Button>
             </form>
           </Form>

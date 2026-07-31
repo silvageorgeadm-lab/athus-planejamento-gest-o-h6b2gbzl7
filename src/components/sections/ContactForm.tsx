@@ -22,6 +22,8 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { useScrollAnimation } from '@/hooks/use-scroll-animation'
+import { createContactRequest } from '@/services/contact-requests'
+import { extractFieldErrors, getErrorMessage } from '@/lib/pocketbase/errors'
 
 const contactFormSchema = z.object({
   name: z.string().min(2, { message: 'Nome deve ter pelo menos 2 caracteres.' }),
@@ -49,17 +51,38 @@ export function ContactForm() {
     },
   })
 
-  function onSubmit(data: ContactFormValues) {
+  async function onSubmit(data: ContactFormValues) {
     setIsSubmitting(true)
-    // Simulate API call
-    setTimeout(() => {
-      setIsSubmitting(false)
+    try {
+      await createContactRequest({
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        institution_type: data.institutionType,
+        message: data.message,
+      })
       toast({
         title: 'Solicitação Enviada!',
         description: 'Em breve um de nossos especialistas entrará em contato.',
       })
       form.reset()
-    }, 1500)
+    } catch (err) {
+      const fe = extractFieldErrors(err)
+      const keys = Object.keys(fe)
+      if (keys.length > 0) {
+        keys.forEach((field) => {
+          const formField = field === 'institution_type' ? 'institutionType' : field
+          form.setError(formField as keyof ContactFormValues, { message: fe[field] })
+        })
+      } else {
+        toast({
+          title: 'Erro',
+          description: getErrorMessage(err),
+          variant: 'destructive',
+        })
+      }
+    }
+    setIsSubmitting(false)
   }
 
   return (

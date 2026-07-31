@@ -1,19 +1,39 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Mail } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useToast } from '@/hooks/use-toast'
+import { subscribe } from '@/services/subscribers'
+import { extractFieldErrors, getErrorMessage } from '@/lib/pocketbase/errors'
 
 export function Newsletter() {
   const { toast } = useToast()
+  const [submitting, setSubmitting] = useState(false)
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    toast({
-      title: 'Inscrição realizada',
-      description: 'Você passará a receber nossos materiais sobre gestão em saúde.',
-    })
-    ;(event.target as HTMLFormElement).reset()
+    const form = event.target as HTMLFormElement
+    const emailInput = form.querySelector('input[name="email"]') as HTMLInputElement
+    const email = emailInput?.value
+    if (!email) return
+    setSubmitting(true)
+    try {
+      await subscribe(email)
+      toast({
+        title: 'Inscrição realizada',
+        description: 'Você passará a receber nossos materiais sobre gestão em saúde.',
+      })
+      form.reset()
+    } catch (err) {
+      const fe = extractFieldErrors(err)
+      toast({
+        title: 'Erro',
+        description: fe.email ? 'E-mail já cadastrado.' : getErrorMessage(err),
+        variant: 'destructive',
+      })
+    }
+    setSubmitting(false)
   }
 
   return (
@@ -50,10 +70,13 @@ export function Newsletter() {
                 />
                 <Button
                   type="submit"
+                  disabled={submitting}
                   className="group h-12 shrink-0 rounded-full bg-primary px-7 font-semibold text-white shadow-navy hover:bg-primary/90"
                 >
-                  Assinar
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  {submitting ? 'Enviando...' : 'Assinar'}
+                  {!submitting && (
+                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  )}
                 </Button>
               </div>
               <p className="mt-4 text-xs leading-relaxed text-white/50">

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { z } from 'zod'
 import { useForm } from 'react-hook-form'
@@ -12,6 +13,14 @@ import {
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog'
 import useAuthStore from '@/stores/auth'
 import { useToast } from '@/hooks/use-toast'
 
@@ -22,19 +31,51 @@ const schema = z.object({
 type FormValues = z.infer<typeof schema>
 
 export default function Login() {
-  const { login } = useAuthStore()
+  const { login, requestPasswordReset } = useAuthStore()
   const { toast } = useToast()
   const navigate = useNavigate()
+  const [resetOpen, setResetOpen] = useState(false)
+  const [resetEmail, setResetEmail] = useState('')
+  const [resetLoading, setResetLoading] = useState(false)
+
   const form = useForm<FormValues>({
     resolver: zodResolver(schema),
     defaultValues: { email: '', password: '' },
   })
 
-  const onSubmit = (data: FormValues) => {
-    const result = login(data.email, data.password)
+  const onSubmit = async (data: FormValues) => {
+    const result = await login(data.email, data.password)
     if (result.success) {
       toast({ title: 'Bem-vindo!', description: 'Login realizado com sucesso.' })
       navigate('/painel')
+    } else {
+      const fe = result.fieldErrors || {}
+      const keys = Object.keys(fe)
+      if (keys.length > 0) {
+        keys.forEach((field) => {
+          form.setError(field as keyof FormValues, { message: fe[field] })
+        })
+      } else {
+        toast({
+          title: 'Erro',
+          description: result.message || 'Falha ao entrar.',
+          variant: 'destructive',
+        })
+      }
+    }
+  }
+
+  const handleReset = async () => {
+    setResetLoading(true)
+    const result = await requestPasswordReset(resetEmail)
+    setResetLoading(false)
+    if (result.success) {
+      toast({
+        title: 'E-mail enviado',
+        description: 'Verifique sua caixa de entrada para redefinir sua senha.',
+      })
+      setResetOpen(false)
+      setResetEmail('')
     } else {
       toast({ title: 'Erro', description: result.message, variant: 'destructive' })
     }
@@ -74,8 +115,35 @@ export default function Login() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="w-full h-12">
-                Entrar
+              <Dialog open={resetOpen} onOpenChange={setResetOpen}>
+                <DialogTrigger asChild>
+                  <button
+                    type="button"
+                    className="text-sm text-primary underline text-right w-full"
+                  >
+                    Esqueci minha senha
+                  </button>
+                </DialogTrigger>
+                <DialogContent>
+                  <DialogHeader>
+                    <DialogTitle>Recuperar senha</DialogTitle>
+                    <DialogDescription>
+                      Informe seu e-mail para receber instruções de recuperação.
+                    </DialogDescription>
+                  </DialogHeader>
+                  <Input
+                    type="email"
+                    placeholder="Seu e-mail"
+                    value={resetEmail}
+                    onChange={(e) => setResetEmail(e.target.value)}
+                  />
+                  <Button onClick={handleReset} disabled={resetLoading || !resetEmail}>
+                    {resetLoading ? 'Enviando...' : 'Enviar'}
+                  </Button>
+                </DialogContent>
+              </Dialog>
+              <Button type="submit" className="w-full h-12" disabled={form.formState.isSubmitting}>
+                {form.formState.isSubmitting ? 'Entrando...' : 'Entrar'}
               </Button>
             </form>
           </Form>
