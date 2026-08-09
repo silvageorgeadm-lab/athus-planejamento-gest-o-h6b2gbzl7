@@ -14,7 +14,6 @@ import { CookieBanner } from '@/components/CookieBanner'
 import { SocialRail } from '@/components/SocialRail'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { pillarsData } from '@/lib/data'
-import athusLogoWhite from '@/assets/athus-logo-branco-37c2c.svg'
 import athusLogoBlack from '@/assets/athus-logo-preto-cdcd4.svg'
 import {
   NavigationMenu,
@@ -55,7 +54,7 @@ export default function Layout() {
             <img
               src={athusLogoBlack}
               alt="Athus - Planejamento e Gestão de Resultados"
-              className="h-12 w-auto object-contain md:h-14"
+              className="h-14 w-auto object-contain md:h-16"
             />
           </Link>
           <nav className="hidden md:flex items-center">
@@ -132,7 +131,7 @@ export default function Layout() {
                 </SheetDescription>
                 <div className="pb-4 border-b border-border">
                   <Link to="/" onClick={() => setIsSheetOpen(false)}>
-                    <img src={athusLogoBlack} alt="Athus" className="h-10 w-auto object-contain" />
+                    <img src={athusLogoBlack} alt="Athus" className="h-12 w-auto object-contain" />
                   </Link>
                 </div>
                 <nav className="flex flex-col mt-4">
@@ -194,7 +193,7 @@ export default function Layout() {
         </div>
       </header>
       <SocialRail />
-      <main className="flex-grow pt-[96px] md:pt-[112px]">
+      <main className="flex-grow pt-[104px] md:pt-[120px]">
         <Outlet />
       </main>
       <WhatsAppButton />
