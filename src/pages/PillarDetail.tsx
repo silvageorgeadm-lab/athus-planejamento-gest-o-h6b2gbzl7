@@ -3,6 +3,7 @@ import { ChevronLeft, ArrowRight } from 'lucide-react'
 import { pillarsData, servicesData } from '@/lib/data'
 import { Button } from '@/components/ui/button'
 import { ContactForm } from '@/components/sections/ContactForm'
+import { Seo } from '@/components/Seo'
 import { useEffect } from 'react'
 
 const PillarDetail = () => {
@@ -24,6 +25,11 @@ const PillarDetail = () => {
 
   return (
     <div className="w-full bg-background min-h-screen">
+      <Seo
+        title={`${pillar.title} | Athus Planejamento e Gestão`}
+        description={pillar.tagline}
+        path={`/solucoes/${pillar.id}`}
+      />
       {/* Pillar Header */}
       <section className="bg-background pb-4 pt-4">
         <div className="container mx-auto px-4">

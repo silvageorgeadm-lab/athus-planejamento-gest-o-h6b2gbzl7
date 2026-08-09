@@ -102,7 +102,7 @@ export function Hero() {
             </div>
 
             <h1 className="text-display-sm font-display font-extrabold leading-[1.12] text-white md:text-display lg:text-display-lg">
-              Planejamento, Custos e Gestão Financeira Inteligente para{' '}
+              Planejamento e Gestão de Custos Inteligente para{' '}
               <span className="decoration-peach/40 decoration-wavy underline-offset-8 text-[#1ba2ee] no-underline">
                 Instituições de Saúde
               </span>

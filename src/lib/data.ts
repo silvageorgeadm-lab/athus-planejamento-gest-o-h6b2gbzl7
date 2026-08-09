@@ -20,22 +20,6 @@ import {
 
 export const servicesData = [
   {
-    id: 'gestao-financeira',
-    title: 'Gestão Financeira Robusta',
-    icon: LineChart,
-    shortDescription:
-      'Implementação de sistemas de controle financeiro para maximizar a eficiência dos recursos.',
-    benefit: 'Controle total sobre suas finanças',
-    fullDescription:
-      'Nossa abordagem de Gestão Financeira transforma o setor administrativo da sua instituição de saúde. Implementamos rotinas sólidas de contas a pagar e receber, fluxo de caixa projetado e DRE gerencial, garantindo que cada centavo seja monitorado e alocado estrategicamente.',
-    methodology: [
-      'Diagnóstico financeiro inicial',
-      'Estruturação de fluxo de caixa diário',
-      'Implementação de DRE Gerencial',
-      'Treinamento da equipe interna',
-    ],
-  },
-  {
     id: 'gestao-orcamentaria',
     title: 'Planejamento Orçamentário Estratégico',
     icon: Table,
@@ -161,17 +145,6 @@ export const pillarsData: Pillar[] = [
       'Somos especialistas em custos do setor de saúde: mapeamos cada centro de custo da sua operação, aplicamos metodologias de custeio consolidadas (absorção, ABC) e identificamos desperdícios em materiais, medicamentos e escala de equipe. Cada oportunidade de economia é validada para preservar a segurança do paciente e a qualidade assistencial.',
     serviceIds: ['analise-de-custos'],
   },
-  {
-    id: 'gestao-financeira',
-    title: 'Gestão Financeira',
-    icon: LineChart,
-    tagline: 'Controle diário do caixa, sem surpresas no fim do mês',
-    shortDescription:
-      'Rotinas sólidas de contas a pagar e receber, fluxo de caixa projetado e DRE gerencial para decisões com dados.',
-    fullDescription:
-      'Estruturamos a operação financeira do dia a dia da sua instituição: contas a pagar e receber organizadas, fluxo de caixa projetado com antecedência e DRE gerencial atualizado, para que a liderança tome decisões com números confiáveis em mãos, não com base em intuição.',
-    serviceIds: ['gestao-financeira'],
-  },
 ]
 
 export function getPillarForService(serviceId: string) {
@@ -271,9 +244,9 @@ export const faqData = [
       'Atendemos instituições de saúde de diferentes portes — hospitais, clínicas e laboratórios — adaptando a profundidade do projeto à realidade e à capacidade de investimento de cada uma.',
   },
   {
-    question: 'Preciso contratar as 3 frentes (planejamento, custos e financeiro) ao mesmo tempo?',
+    question: 'Preciso contratar as 2 frentes (planejamento e custos) ao mesmo tempo?',
     answer:
-      'Não. Cada frente pode ser contratada separadamente, de acordo com a dor mais urgente da sua instituição no momento. Muitos clientes começam por uma frente e expandem para as demais depois de ver resultado.',
+      'Não. Cada frente pode ser contratada separadamente, de acordo com a dor mais urgente da sua instituição no momento. Muitos clientes começam por uma frente e expandem para a outra depois de ver resultado.',
   },
   {
     question: 'Quanto tempo leva para ver os primeiros resultados?',
@@ -286,7 +259,7 @@ export const faqData = [
       'Não. Trabalhamos lado a lado com a equipe interna, estruturando processos, indicadores e rotinas — o objetivo é fortalecer a gestão existente, não substituí-la.',
   },
   {
-    question: 'Meu desafio não se encaixa em nenhuma das 3 frentes. E agora?',
+    question: 'Meu desafio não se encaixa em nenhuma das 2 frentes. E agora?',
     answer:
       'Para desafios muito específicos — como reestruturação de dívidas ou fusão de clínicas — oferecemos Consultoria Customizada, com um projeto desenhado sob medida para o seu caso.',
   },

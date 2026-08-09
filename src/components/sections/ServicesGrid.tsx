@@ -14,7 +14,7 @@ export function ServicesGrid() {
         <div className="mx-auto mb-16 max-w-3xl text-center">
           <p className="kicker mb-4">Nossas SOLUÇÕES</p>
           <h2 className="text-display-sm md:text-display">
-            Três soluções para os desafios da sua instituição
+            Duas soluções para os desafios da sua instituição
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
             Metodologias desenhadas para a complexidade do setor de saúde — do controle diário de
@@ -22,10 +22,7 @@ export function ServicesGrid() {
           </p>
         </div>
 
-        <div
-          ref={ref}
-          className="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
-        >
+        <div ref={ref} className="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2">
           {pillarsData.map((pillar, index) => {
             const Icon = pillar.icon
             const subServices = pillar.serviceIds
