@@ -1,4 +1,4 @@
-import pb from '@/lib/pocketbase/client'
+import supabase from '@/lib/supabase/client'
 
 export interface ContactRequestData {
   name: string
@@ -9,5 +9,6 @@ export interface ContactRequestData {
 }
 
 export async function createContactRequest(data: ContactRequestData) {
-  return pb.collection('contact_requests').create(data)
+  const { error } = await supabase.from('contact_requests').insert(data)
+  if (error) throw error
 }

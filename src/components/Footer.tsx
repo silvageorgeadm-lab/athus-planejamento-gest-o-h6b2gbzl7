@@ -6,7 +6,7 @@ import { useToast } from '@/hooks/use-toast'
 import { pillarsData, servicesData } from '@/lib/data'
 import { useCookieConsent } from '@/components/CookieProvider'
 import { subscribe } from '@/services/subscribers'
-import { extractFieldErrors, getErrorMessage } from '@/lib/pocketbase/errors'
+import { extractFieldErrors, getErrorMessage } from '@/lib/supabase/errors'
 import athusLogoWhite from '@/assets/athus-logo-branco-37c2c.svg'
 
 const customConsulting = servicesData.find((s) => s.id === 'consultoria-customizada')

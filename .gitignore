@@ -34,3 +34,6 @@ screenshot.png
 
 # Environment variables
 .env*
+!.env.example
+.wrangler
+.dev.vars*
