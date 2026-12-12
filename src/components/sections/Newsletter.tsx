@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useToast } from '@/hooks/use-toast'
 import { subscribe } from '@/services/subscribers'
-import { extractFieldErrors, getErrorMessage } from '@/lib/pocketbase/errors'
+import { extractFieldErrors, getErrorMessage } from '@/lib/supabase/errors'
 
 export function Newsletter() {
   const { toast } = useToast()

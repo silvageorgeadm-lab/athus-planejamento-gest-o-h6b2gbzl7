@@ -1,5 +1,6 @@
-import pb from '@/lib/pocketbase/client'
+import supabase from '@/lib/supabase/client'
 
 export async function subscribe(email: string) {
-  return pb.collection('subscribers').create({ email })
+  const { error } = await supabase.from('subscribers').insert({ email: email.trim() })
+  if (error) throw error
 }

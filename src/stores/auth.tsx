@@ -1,17 +1,24 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react'
-import pb from '@/lib/pocketbase/client'
-import { getErrorMessage, extractFieldErrors, type FieldErrors } from '@/lib/pocketbase/errors'
+import type { User } from '@supabase/supabase-js'
+import supabase from '@/lib/supabase/client'
+import { getErrorMessage, extractFieldErrors, type FieldErrors } from '@/lib/supabase/errors'
+import { avatarPublicUrl, deleteMyAccount, getProfile, uploadAvatar } from '@/services/users'
 
 interface AuthUser {
   id: string
   name: string
   email: string
   company?: string
+  /** URL pública da foto de perfil (vazia se não houver). */
   avatar?: string
+  avatarPath?: string
+  isAdmin?: boolean
 }
 
 interface AuthResult {
   success: boolean
+  /** Cadastro criado, mas aguardando confirmação por e-mail. */
+  pendingConfirmation?: boolean
   message?: string
   fieldErrors?: FieldErrors
 }
@@ -32,100 +39,102 @@ interface AuthContextValue {
   requestDeletion: () => Promise<AuthResult>
   exportData: () => Promise<string>
   requestPasswordReset: (email: string) => Promise<AuthResult>
+  updatePassword: (password: string) => Promise<AuthResult>
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null)
 
-function toAuthUser(record: Record<string, any>): AuthUser {
-  return {
-    id: record.id,
-    name: record.name || '',
-    email: record.email || '',
-    company: record.company || '',
-    avatar: record.avatar || '',
+async function loadUser(authUser: User): Promise<AuthUser> {
+  const base: AuthUser = {
+    id: authUser.id,
+    email: authUser.email || '',
+    name: (authUser.user_metadata?.name as string) || '',
+    company: (authUser.user_metadata?.company as string) || '',
+    avatar: '',
+  }
+  try {
+    const profile = await getProfile(authUser.id)
+    if (!profile) return base
+    return {
+      ...base,
+      name: profile.name || base.name,
+      company: profile.company || base.company,
+      avatarPath: profile.avatar_path || undefined,
+      avatar: avatarPublicUrl(profile.avatar_path) || '',
+      isAdmin: profile.is_admin,
+    }
+  } catch {
+    return base
   }
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<AuthUser | null>(
-    pb.authStore.isValid && pb.authStore.record
-      ? toAuthUser(pb.authStore.record as Record<string, any>)
-      : null,
-  )
-  const [isAuthenticated, setIsAuthenticated] = useState(pb.authStore.isValid)
+  const [user, setUser] = useState<AuthUser | null>(null)
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    const unsubscribe = pb.authStore.onChange((_token, record) => {
-      if (pb.authStore.isValid && record) {
-        setUser(toAuthUser(record as Record<string, any>))
-        setIsAuthenticated(true)
-      } else {
+    let active = true
+
+    const apply = async (authUser: User | null) => {
+      if (!authUser) {
+        if (!active) return
         setUser(null)
         setIsAuthenticated(false)
+        return
       }
-    })
-
-    if (pb.authStore.isValid) {
-      pb.collection('users')
-        .authRefresh()
-        .then(() => {
-          if (pb.authStore.record) {
-            setUser(toAuthUser(pb.authStore.record as Record<string, any>))
-            setIsAuthenticated(true)
-          }
-        })
-        .catch(() => {
-          pb.authStore.clear()
-          setUser(null)
-          setIsAuthenticated(false)
-        })
-        .finally(() => setLoading(false))
-    } else {
-      if (pb.authStore.record) pb.authStore.clear()
-      setLoading(false)
+      const u = await loadUser(authUser)
+      if (!active) return
+      setUser(u)
+      setIsAuthenticated(true)
     }
 
+    supabase.auth
+      .getSession()
+      .then(({ data }) => apply(data.session?.user ?? null))
+      .finally(() => active && setLoading(false))
+
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      // Não aguardar chamadas ao Supabase dentro do callback (evita deadlock do client).
+      setTimeout(() => {
+        void apply(session?.user ?? null)
+      }, 0)
+    })
+
     return () => {
-      unsubscribe()
+      active = false
+      sub.subscription.unsubscribe()
     }
   }, [])
 
   const login: AuthContextValue['login'] = async (email, password) => {
-    try {
-      await pb.collection('users').authWithPassword(email, password)
-      return { success: true }
-    } catch (error) {
-      const msg = getErrorMessage(error)
-      const friendlyMsg = msg.toLowerCase().includes('failed to authenticate')
-        ? 'E-mail ou senha incorretos.'
-        : msg
-      return { success: false, message: friendlyMsg, fieldErrors: extractFieldErrors(error) }
-    }
+    const { error } = await supabase.auth.signInWithPassword({ email, password })
+    if (error) return { success: false, message: getErrorMessage(error) }
+    return { success: true }
   }
 
   const register: AuthContextValue['register'] = async (data) => {
-    try {
-      await pb.collection('users').create({
-        email: data.email,
-        password: data.password,
-        passwordConfirm: data.password,
-        name: data.name,
-        company: data.company || '',
-      })
-      await pb.collection('users').authWithPassword(data.email, data.password)
-      return { success: true }
-    } catch (error) {
+    const { data: res, error } = await supabase.auth.signUp({
+      email: data.email,
+      password: data.password,
+      options: {
+        data: { name: data.name, company: data.company || '' },
+        emailRedirectTo: `${window.location.origin}/painel`,
+      },
+    })
+    if (error) {
       return {
         success: false,
         message: getErrorMessage(error),
         fieldErrors: extractFieldErrors(error),
       }
     }
+    if (!res.session) return { success: true, pendingConfirmation: true }
+    return { success: true }
   }
 
   const logout = () => {
-    pb.authStore.clear()
+    void supabase.auth.signOut()
     setUser(null)
     setIsAuthenticated(false)
   }
@@ -133,12 +142,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const updateProfile: AuthContextValue['updateProfile'] = async (data) => {
     if (!user) return { success: false, message: 'Não autenticado.' }
     try {
-      const formData = new FormData()
-      if (data.name !== undefined) formData.append('name', data.name)
-      if (data.company !== undefined) formData.append('company', data.company)
-      if (data.avatar) formData.append('avatar', data.avatar)
-      const updated = await pb.collection('users').update(user.id, formData)
-      pb.authStore.save(pb.authStore.token, updated)
+      const patch: Record<string, string> = {}
+      if (data.name !== undefined) patch.name = data.name
+      if (data.company !== undefined) patch.company = data.company
+      if (data.avatar) patch.avatar_path = await uploadAvatar(user.id, data.avatar)
+      const { error } = await supabase.from('profiles').update(patch).eq('id', user.id)
+      if (error) throw error
+      if (data.avatar && user.avatarPath && user.avatarPath !== patch.avatar_path) {
+        await supabase.storage.from('avatars').remove([user.avatarPath])
+      }
+      const { data: authData } = await supabase.auth.getUser()
+      if (authData.user) setUser(await loadUser(authData.user))
       return { success: true }
     } catch (error) {
       return {
@@ -152,8 +166,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const requestDeletion: AuthContextValue['requestDeletion'] = async () => {
     if (!user) return { success: false, message: 'Não autenticado.' }
     try {
-      await pb.collection('users').delete(user.id)
-      pb.authStore.clear()
+      await deleteMyAccount()
+      await supabase.auth.signOut()
       setUser(null)
       setIsAuthenticated(false)
       return { success: true }
@@ -165,20 +179,29 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const exportData: AuthContextValue['exportData'] = async () => {
     if (!user) return '{}'
     try {
-      const record = await pb.collection('users').getOne(user.id)
-      return JSON.stringify({ ...record, exportedAt: new Date().toISOString() }, null, 2)
+      const profile = await getProfile(user.id)
+      return JSON.stringify(
+        { email: user.email, ...profile, exportedAt: new Date().toISOString() },
+        null,
+        2,
+      )
     } catch {
       return JSON.stringify({ ...user, exportedAt: new Date().toISOString() }, null, 2)
     }
   }
 
   const requestPasswordReset: AuthContextValue['requestPasswordReset'] = async (email) => {
-    try {
-      await pb.collection('users').requestPasswordReset(email)
-      return { success: true }
-    } catch (error) {
-      return { success: false, message: getErrorMessage(error) }
-    }
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/redefinir-senha`,
+    })
+    if (error) return { success: false, message: getErrorMessage(error) }
+    return { success: true }
+  }
+
+  const updatePassword: AuthContextValue['updatePassword'] = async (password) => {
+    const { error } = await supabase.auth.updateUser({ password })
+    if (error) return { success: false, message: getErrorMessage(error) }
+    return { success: true }
   }
 
   return (
@@ -194,6 +217,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         requestDeletion,
         exportData,
         requestPasswordReset,
+        updatePassword,
       }}
     >
       {children}

@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useToast } from '@/hooks/use-toast'
 import useAuthStore from '@/stores/auth'
-import pb from '@/lib/pocketbase/client'
 import { Download, Edit, Trash2, LogOut, Loader2, User } from 'lucide-react'
 
 export default function Dashboard() {
@@ -28,7 +27,7 @@ export default function Dashboard() {
 
   if (!user) return <Navigate to="/login" replace />
 
-  const avatarUrl = user.avatar ? `${pb.baseURL}/api/files/users/${user.id}/${user.avatar}` : null
+  const avatarUrl = user.avatar || null
 
   const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]

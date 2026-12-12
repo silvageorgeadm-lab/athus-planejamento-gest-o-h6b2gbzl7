@@ -65,7 +65,13 @@ export default function Register() {
       password: data.password,
       company: data.company,
     })
-    if (result.success) {
+    if (result.success && result.pendingConfirmation) {
+      toast({
+        title: 'Confirme seu e-mail',
+        description: 'Enviamos um link de confirmação. Depois de confirmar, faça login.',
+      })
+      navigate('/login')
+    } else if (result.success) {
       toast({ title: 'Cadastro realizado!', description: 'Bem-vindo à Athus.' })
       navigate('/painel')
     } else {

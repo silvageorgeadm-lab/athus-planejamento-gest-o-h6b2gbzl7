@@ -23,7 +23,7 @@ import {
 } from '@/components/ui/select'
 import { useScrollAnimation } from '@/hooks/use-scroll-animation'
 import { createContactRequest } from '@/services/contact-requests'
-import { extractFieldErrors, getErrorMessage } from '@/lib/pocketbase/errors'
+import { extractFieldErrors, getErrorMessage } from '@/lib/supabase/errors'
 
 const contactFormSchema = z.object({
   name: z.string().min(2, { message: 'Nome deve ter pelo menos 2 caracteres.' }),
