@@ -50,23 +50,26 @@ pnpm install
 pnpm dev
 ```
 
-## Hospedagem: Cloudflare Pages (escolha do George em 12/12/2026)
+## Hospedagem: Cloudflare Workers (plano gratuito)
 
-Plano gratuito, uso comercial permitido. O site é 100% estático (SPA); sem `404.html` na raiz,
-o Pages já devolve o `index.html` para rotas como `/painel`.
+O George escolheu a Cloudflare em 12/12/2026. O painel novo da Cloudflare não cria mais projetos
+Pages ligados ao Git, então o site roda como **Worker com Static Assets** (`wrangler.jsonc`):
+só arquivos estáticos, sem código no servidor, e as rotas da SPA devolvem o `index.html`.
+Requisições a arquivos estáticos são gratuitas e ilimitadas no plano free.
 
-1. Painel da Cloudflare → **Workers & Pages** → **Create** → aba **Pages** →
-   **Import an existing Git repository** → conectar o GitHub e escolher este repositório.
-2. Configuração do build:
-   - Production branch: `claude/project-thread-3z0x4a` (trocar para `main` depois do merge)
-   - Framework preset: *None* (ou *Vite*, se aparecer)
+1. Painel → **Workers & Pages** → **Create application** → **From Git repository** →
+   **Continue with GitHub** → escolher este repositório.
+2. Configuração:
+   - Project name: `site-athus`
    - Build command: `pnpm build`
-   - Build output directory: `dist`
-   - Variáveis de ambiente: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` (valores em
-     `.env.example`) e `NODE_VERSION=22`
-3. **Save and Deploy**. O site sai em `https://<nome>.pages.dev`.
-4. No Supabase (*Authentication → URL Configuration*), pôr a URL `*.pages.dev` como Site URL
-   por enquanto e adicionar `https://<nome>.pages.dev/**` e `https://www.athuspgr.com.br/**`
+   - Deploy command: `npx wrangler deploy`
+   - Em *Advanced settings*: branch de produção `claude/project-thread-3z0x4a` (trocar para
+     `main` depois do merge) e **Build variables** `VITE_SUPABASE_URL`,
+     `VITE_SUPABASE_PUBLISHABLE_KEY` (valores em `.env.example`) e `NODE_VERSION=22`.
+     Têm que ser variáveis **de build**, porque o Vite as embute no JavaScript na hora do build.
+3. **Deploy**. O site sai em `https://site-athus.<subdominio>.workers.dev`.
+4. No Supabase (*Authentication → URL Configuration*), pôr essa URL como Site URL por enquanto e
+   adicionar `https://site-athus.<subdominio>.workers.dev/**` e `https://www.athuspgr.com.br/**`
    em Redirect URLs.
 5. E-mails de cadastro e de senha: o servidor de e-mail padrão do Supabase só envia para
    membros da organização e tem limite baixo. Antes de abrir o cadastro ao público, configurar
@@ -76,27 +79,31 @@ o Pages já devolve o `index.html` para rotas como `/painel`.
 
 ## Virada do domínio no registro.br (só com aprovação do George)
 
-Nada abaixo foi executado. A ordem evita qualquer tempo fora do ar:
+Nada abaixo foi executado. Um Worker só atende domínio próprio quando o DNS do domínio está na
+Cloudflare. Por isso a virada é: **o domínio continua registrado no registro.br, mas a gestão do
+DNS passa para a Cloudflare (grátis)**. A ordem evita tempo fora do ar e perda de e-mail:
 
-1. **Antes de tudo, anote o DNS atual.** No registro.br, entre em *Domínios → athuspgr.com.br →
-   DNS → Editar zona* e tire um print/cópia de todos os registros. Preste atenção especial nos
-   registros **MX, TXT (SPF/DKIM/DMARC) e CNAMEs do Google Workspace**: o e-mail
-   `@athuspgr.com.br` depende deles e eles **não podem ser apagados**.
-2. **Valide o site novo pela URL do Cloudflare Pages** (`*.pages.dev`): páginas, formulário de contato,
+1. **Anote o DNS atual.** No registro.br, *Domínios → athuspgr.com.br → DNS → Editar zona*:
+   tire print/cópia de todos os registros. Os mais importantes são **MX, TXT (SPF/DKIM/DMARC)
+   e CNAMEs do Google Workspace**, porque o e-mail `@athuspgr.com.br` depende deles.
+2. **Valide o site novo pela URL `*.workers.dev`**: páginas, formulário de contato,
    newsletter, cadastro, login, painel e "esqueci minha senha".
-3. **Reduza o TTL** dos registros `www` e da raiz para 300 s e espere o TTL antigo expirar
-   (geralmente algumas horas), para a troca propagar rápido e poder ser desfeita rápido.
-4. **Adicione o domínio no Cloudflare Pages** (*projeto → Custom domains → Set up a domain*):
-   `www.athuspgr.com.br`. Como o DNS fica no registro.br (e não na Cloudflare), o Pages pede um
-   **CNAME** `www` → `<nome>.pages.dev`. Ele só aceita CNAME, então o domínio sem `www`
-   (`athuspgr.com.br`) não pode apontar direto para o Pages; para ele, use o redirecionamento
-   do próprio registro.br (se disponível) para `https://www.athuspgr.com.br`, ou, numa etapa
-   futura, mova o DNS para a Cloudflare (gratuito), recriando antes todos os registros de e-mail.
-5. **No registro.br, edite só o registro `www`**, trocando o destino do Skip pelo `<nome>.pages.dev`.
-   Não mexa em MX/TXT de e-mail. Não troque os servidores DNS (nameservers) do domínio.
-6. Aguarde o Pages marcar o domínio como *Active* e emitir o certificado HTTPS.
-   Teste `https://www.athuspgr.com.br` e `https://athuspgr.com.br` em aba anônima e no celular (4G).
-7. **Mantenha o Skip publicado por pelo menos 1–2 semanas** como plano de volta. Para reverter,
-   basta restaurar os valores anotados no passo 1.
+3. **Adicione o domínio na Cloudflare** (*Account home → Add a domain → athuspgr.com.br*,
+   plano Free). Ela importa os registros atuais. **Confira um a um com a lista do passo 1**
+   e crie o que faltar (principalmente MX e TXT). Mantenha `www` e a raiz apontando para o
+   Skip, como hoje, nesta etapa.
+4. **Troque os servidores DNS no registro.br** pelos dois nameservers que a Cloudflare indicar.
+   Como os registros são os mesmos, o site continua no Skip e o e-mail continua funcionando.
+   Aguarde a Cloudflare mostrar o domínio como *Active* (minutos a algumas horas) e teste o
+   envio e o recebimento de e-mail.
+5. **Aponte o domínio para o Worker**: *Workers & Pages → site-athus → Settings → Domains &
+   Routes → Add → Custom domain* com `www.athuspgr.com.br` e `athuspgr.com.br`. A Cloudflare
+   troca os registros desses dois nomes sozinha e emite o HTTPS. Se ela recusar porque já
+   existe registro com esse nome, apague antes só o registro `www`/raiz que aponta para o Skip.
+6. Teste `https://www.athuspgr.com.br` e `https://athuspgr.com.br` em aba anônima e no celular.
+7. **Plano de volta:** remover o custom domain do Worker e recriar os registros do Skip anotados
+   no passo 1 (ou, no limite, voltar os nameservers do registro.br para os originais).
+   Mantenha o Skip publicado por pelo menos 1–2 semanas.
 8. Só então: remova o domínio do projeto no Skip, desligue a sincronização do GitHub no Skip,
-   faça o merge desta branch na `main` e cancele o plano do Skip.
+   faça o merge desta branch na `main`, troque a branch de produção do Worker para `main` e
+   cancele o plano do Skip.
