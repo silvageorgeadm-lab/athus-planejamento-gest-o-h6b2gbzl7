@@ -32,7 +32,7 @@ inscritos**. No Supabase, só perfis com `is_admin = true` leem essas tabelas.
 - Projeto: `site-athus` (região São Paulo, `sa-east-1`), org Athus.org, plano Free.
 - Esquema: `supabase/migrations/` (já aplicado no projeto em 12/12/2026).
 - Em **Authentication → URL Configuration**, cadastrar como Site URL `https://www.athuspgr.com.br`
-  e como Redirect URLs a URL de teste da Vercel e `https://www.athuspgr.com.br/**`.
+  e como Redirect URLs a URL de teste do Cloudflare Pages (`*.pages.dev`) e `https://www.athuspgr.com.br/**`.
 - Para dar acesso de admin a alguém (depois que a pessoa se cadastrar no site novo):
   `update public.profiles set is_admin = true where id = (select id from auth.users where email = '...');`
 - As migrations antigas do PocketBase ficaram em `pocketbase-legado/` só como referência.
@@ -82,7 +82,7 @@ Nada abaixo foi executado. A ordem evita qualquer tempo fora do ar:
    DNS → Editar zona* e tire um print/cópia de todos os registros. Preste atenção especial nos
    registros **MX, TXT (SPF/DKIM/DMARC) e CNAMEs do Google Workspace**: o e-mail
    `@athuspgr.com.br` depende deles e eles **não podem ser apagados**.
-2. **Valide o site novo pela URL da Vercel** (`*.vercel.app`): páginas, formulário de contato,
+2. **Valide o site novo pela URL do Cloudflare Pages** (`*.pages.dev`): páginas, formulário de contato,
    newsletter, cadastro, login, painel e "esqueci minha senha".
 3. **Reduza o TTL** dos registros `www` e da raiz para 300 s e espere o TTL antigo expirar
    (geralmente algumas horas), para a troca propagar rápido e poder ser desfeita rápido.
