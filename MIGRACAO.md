@@ -50,10 +50,29 @@ pnpm install
 pnpm dev
 ```
 
-## Hospedagem
+## Hospedagem: Cloudflare Pages (escolha do George em 12/12/2026)
 
-`vercel.json` já faz o build (`pnpm build` → `dist`) e o fallback de SPA. O site é 100% estático,
-então também funciona em Cloudflare Pages ou Netlify (`public/_redirects`).
+Plano gratuito, uso comercial permitido. O site é 100% estático (SPA); sem `404.html` na raiz,
+o Pages já devolve o `index.html` para rotas como `/painel`.
+
+1. Painel da Cloudflare → **Workers & Pages** → **Create** → aba **Pages** →
+   **Import an existing Git repository** → conectar o GitHub e escolher este repositório.
+2. Configuração do build:
+   - Production branch: `claude/project-thread-3z0x4a` (trocar para `main` depois do merge)
+   - Framework preset: *None* (ou *Vite*, se aparecer)
+   - Build command: `pnpm build`
+   - Build output directory: `dist`
+   - Variáveis de ambiente: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` (valores em
+     `.env.example`) e `NODE_VERSION=22`
+3. **Save and Deploy**. O site sai em `https://<nome>.pages.dev`.
+4. No Supabase (*Authentication → URL Configuration*), pôr a URL `*.pages.dev` como Site URL
+   por enquanto e adicionar `https://<nome>.pages.dev/**` e `https://www.athuspgr.com.br/**`
+   em Redirect URLs.
+5. E-mails de cadastro e de senha: o servidor de e-mail padrão do Supabase só envia para
+   membros da organização e tem limite baixo. Antes de abrir o cadastro ao público, configurar
+   SMTP próprio em *Authentication → Emails → SMTP Settings* (ex.: Google Workspace com senha de app).
+
+`vercel.json` ficou no repositório caso um dia o site vá para a Vercel Pro.
 
 ## Virada do domínio no registro.br (só com aprovação do George)
 
@@ -67,15 +86,15 @@ Nada abaixo foi executado. A ordem evita qualquer tempo fora do ar:
    newsletter, cadastro, login, painel e "esqueci minha senha".
 3. **Reduza o TTL** dos registros `www` e da raiz para 300 s e espere o TTL antigo expirar
    (geralmente algumas horas), para a troca propagar rápido e poder ser desfeita rápido.
-4. **Adicione o domínio na Vercel** (*Project → Settings → Domains*): `www.athuspgr.com.br` e
-   `athuspgr.com.br` (redirecionando para o `www`). A Vercel mostra os valores exatos; hoje
-   costumam ser:
-   - `www` → **CNAME** para o valor indicado pela Vercel (ex.: `cname.vercel-dns.com`);
-   - raiz `athuspgr.com.br` → **A** para o IP indicado pela Vercel (ex.: `76.76.21.21`).
-   Se pedir verificação, adicione o TXT `_vercel` informado.
-5. **No registro.br, edite só esses registros** (`www` e raiz), trocando o destino do Skip pelo
-   da Vercel. Não mexa em MX/TXT de e-mail. Não troque os servidores DNS (nameservers) do domínio.
-6. Aguarde a Vercel marcar o domínio como *Valid Configuration* e emitir o certificado HTTPS.
+4. **Adicione o domínio no Cloudflare Pages** (*projeto → Custom domains → Set up a domain*):
+   `www.athuspgr.com.br`. Como o DNS fica no registro.br (e não na Cloudflare), o Pages pede um
+   **CNAME** `www` → `<nome>.pages.dev`. Ele só aceita CNAME, então o domínio sem `www`
+   (`athuspgr.com.br`) não pode apontar direto para o Pages; para ele, use o redirecionamento
+   do próprio registro.br (se disponível) para `https://www.athuspgr.com.br`, ou, numa etapa
+   futura, mova o DNS para a Cloudflare (gratuito), recriando antes todos os registros de e-mail.
+5. **No registro.br, edite só o registro `www`**, trocando o destino do Skip pelo `<nome>.pages.dev`.
+   Não mexa em MX/TXT de e-mail. Não troque os servidores DNS (nameservers) do domínio.
+6. Aguarde o Pages marcar o domínio como *Active* e emitir o certificado HTTPS.
    Teste `https://www.athuspgr.com.br` e `https://athuspgr.com.br` em aba anônima e no celular (4G).
 7. **Mantenha o Skip publicado por pelo menos 1–2 semanas** como plano de volta. Para reverter,
    basta restaurar os valores anotados no passo 1.
