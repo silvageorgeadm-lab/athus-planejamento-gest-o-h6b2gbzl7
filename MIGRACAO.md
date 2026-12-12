@@ -67,9 +67,10 @@ Requisições a arquivos estáticos são gratuitas e ilimitadas no plano free.
      `main` depois do merge) e **Build variables** `VITE_SUPABASE_URL`,
      `VITE_SUPABASE_PUBLISHABLE_KEY` (valores em `.env.example`) e `NODE_VERSION=22`.
      Têm que ser variáveis **de build**, porque o Vite as embute no JavaScript na hora do build.
-3. **Deploy**. O site sai em `https://site-athus.<subdominio>.workers.dev`.
+3. **Deploy**. Depois, em *Settings → Build*, conferir a branch de produção, as variáveis e o
+   **API token** (se aparecer "Configured API token unavailable", criar um novo). O site sai em `https://site-athus.silvageorgeadm.workers.dev`.
 4. No Supabase (*Authentication → URL Configuration*), pôr essa URL como Site URL por enquanto e
-   adicionar `https://site-athus.<subdominio>.workers.dev/**` e `https://www.athuspgr.com.br/**`
+   adicionar `https://site-athus.silvageorgeadm.workers.dev/**` e `https://www.athuspgr.com.br/**`
    em Redirect URLs.
 5. E-mails de cadastro e de senha: o servidor de e-mail padrão do Supabase só envia para
    membros da organização e tem limite baixo. Antes de abrir o cadastro ao público, configurar
