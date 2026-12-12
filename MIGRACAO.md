@@ -30,19 +30,17 @@ inscritos**. No Supabase, só perfis com `is_admin = true` leem essas tabelas.
 ## Supabase
 
 - Projeto: `site-athus` (região São Paulo, `sa-east-1`), org Athus.org, plano Free.
-- Esquema: `supabase/migrations/20261212000000_init_site_athus.sql`.
+- Esquema: `supabase/migrations/` (já aplicado no projeto em 12/12/2026).
 - Em **Authentication → URL Configuration**, cadastrar como Site URL `https://www.athuspgr.com.br`
   e como Redirect URLs a URL de teste da Vercel e `https://www.athuspgr.com.br/**`.
 - Para dar acesso de admin a alguém (depois que a pessoa se cadastrar no site novo):
   `update public.profiles set is_admin = true where id = (select id from auth.users where email = '...');`
 - As migrations antigas do PocketBase ficaram em `pocketbase-legado/` só como referência.
 
-### Importar os dados do Skip
+### Dados do Skip
 
-O Skip não exporta registros pelo conector. Exporte `contact_requests` e `subscribers` como CSV
-pelo painel do Skip Cloud e importe nas tabelas de mesmo nome (o id antigo vai em `legacy_id`).
-As senhas dos usuários não podem ser migradas: quem tinha conta precisa usar "Esqueci minha senha"
-ou se cadastrar de novo.
+Os registros do Skip eram dados de teste e, por decisão do George (12/12/2026), não foram
+importados. As senhas também não migram: quem quiser conta no site novo se cadastra de novo.
 
 ## Rodar localmente
 
